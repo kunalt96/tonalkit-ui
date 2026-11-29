@@ -1,6 +1,6 @@
 {
   "name": "tonalkit-ui",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "TonalKit \u2014 Material Design 3 based React UI library, with documentation site.",
   "workspaces": [
     "packages/*",
