@@ -1,7 +1,7 @@
 import React, { Component, Fragment, isValidElement, useCallback, useEffect, useMemo, useRef, useState, type ComponentType, type ReactElement, type ReactNode } from 'react';
 import { transform } from 'sucrase';
-import * as TK from 'tonalkit';
-import { Icon, Tooltip } from 'tonalkit';
+import * as TK from '@kuntiwar/tonalkit';
+import { Icon, Tooltip } from '@kuntiwar/tonalkit';
 import type { Example } from '../content/types';
 import { CopyButton } from './CodeBlock';
 import { InlineMd } from './InlineMd';

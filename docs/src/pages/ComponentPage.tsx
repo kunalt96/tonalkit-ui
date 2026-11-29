@@ -1,4 +1,4 @@
-import { Alert } from 'tonalkit';
+import { Alert } from '@kuntiwar/tonalkit';
 import { CodeBlock } from '../components/CodeBlock';
 import { LiveExample } from '../components/LiveExample';
 import { InlineMd } from '../components/InlineMd';
@@ -23,7 +23,7 @@ export function ComponentPage({ slug }: { slug: string }) {
         <p className="docs-eyebrow">{page.group}</p>
         <h1 className="docs-h1">{page.title}</h1>
         <p className="docs-lead"><InlineMd text={page.description} /></p>
-        <CodeBlock label="Import" code={`import { ${page.imports.join(', ')} } from 'tonalkit';`} />
+        <CodeBlock label="Import" code={`import { ${page.imports.join(', ')} } from '@kuntiwar/tonalkit';`} />
         {page.notes?.length ? (
           <Alert severity="info" variant="outlined" style={{ marginBottom: 16 }}>
             <ul className="docs-list" style={{ margin: 0 }}>{page.notes.map((n, i) => <li key={i} style={{ font: 'inherit' }}><InlineMd text={n} /></li>)}</ul>

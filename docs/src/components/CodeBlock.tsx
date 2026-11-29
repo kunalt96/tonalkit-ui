@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Icon, Tooltip } from 'tonalkit';
+import { Icon, Tooltip } from '@kuntiwar/tonalkit';
 import { highlight } from './highlight';
 
 export function CopyButton({ text }: { text: string }) {

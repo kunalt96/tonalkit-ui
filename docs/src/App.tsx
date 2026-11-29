@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Button, Chip, Icon, Input, Navbar, Sidebar, ThemeProvider, ToastProvider, type BuiltInThemeName, type SidebarItem } from 'tonalkit';
+import { Button, Chip, Icon, Input, Navbar, Sidebar, ThemeProvider, ToastProvider, type BuiltInThemeName, type SidebarItem } from '@kuntiwar/tonalkit';
 import { groups, pages } from './content';
 import { ComponentPage } from './pages/ComponentPage';
 import { GettingStarted } from './pages/GettingStarted';

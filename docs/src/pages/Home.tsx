@@ -1,4 +1,4 @@
-import { Button, Card, CardContent, Icon, Stack, type IconName } from 'tonalkit';
+import { Button, Card, CardContent, Icon, Stack, type IconName } from '@kuntiwar/tonalkit';
 import { CodeBlock } from '../components/CodeBlock';
 import { groups, pages } from '../content';
 import { href } from '../router';
@@ -23,11 +23,11 @@ export function Home() {
           <Button as="a" href={href('/components/button')} size="lg" variant="outlined">Browse components</Button>
         </Stack>
       </div>
-      <CodeBlock label="Install" code="npm install tonalkit" />
+      <CodeBlock label="Install" code="npm install @kuntiwar/tonalkit" />
       <CodeBlock
         label="App.tsx"
-        code={`import { ThemeProvider, Button } from 'tonalkit';
-import 'tonalkit/styles.css';
+        code={`import { ThemeProvider, Button } from '@kuntiwar/tonalkit';
+import '@kuntiwar/tonalkit/styles.css';
 
 export default function App() {
   return (

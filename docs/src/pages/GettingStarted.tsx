@@ -1,4 +1,4 @@
-import { Alert } from 'tonalkit';
+import { Alert } from '@kuntiwar/tonalkit';
 import { CodeBlock } from '../components/CodeBlock';
 import { LiveExample } from '../components/LiveExample';
 
@@ -10,20 +10,20 @@ export function GettingStarted() {
       <p className="docs-lead">Add TonalKit to a React 18+ project in three steps: install, import the stylesheet, and wrap your app in a <code>ThemeProvider</code>.</p>
 
       <h2 className="docs-h2">1. Install</h2>
-      <CodeBlock label="npm" code="npm install tonalkit" />
-      <CodeBlock label="pnpm" code="pnpm add tonalkit" />
-      <CodeBlock label="yarn" code="yarn add tonalkit" />
+      <CodeBlock label="npm" code="npm install @kuntiwar/tonalkit" />
+      <CodeBlock label="pnpm" code="pnpm add @kuntiwar/tonalkit" />
+      <CodeBlock label="yarn" code="yarn add @kuntiwar/tonalkit" />
       <p><code>react</code> and <code>react-dom</code> (18 or newer) are peer dependencies.</p>
 
       <h2 className="docs-h2">2. Import the stylesheet</h2>
       <p>Import it once, at the root of your app. All component styles live in a CSS cascade layer called <code>tonalkit</code>, so your own CSS always wins without specificity fights.</p>
-      <CodeBlock label="main.tsx" code="import 'tonalkit/styles.css';" />
+      <CodeBlock label="main.tsx" code="import '@kuntiwar/tonalkit/styles.css';" />
 
       <h2 className="docs-h2">3. Add the ThemeProvider</h2>
       <p>The provider applies the theme's design tokens as CSS variables. Pick a built-in theme by name (<code>"blue"</code>, <code>"pink"</code> or <code>"dark"</code>) or pass a theme object.</p>
       <CodeBlock
         label="App.tsx"
-        code={`import { ThemeProvider, ToastProvider, Button } from 'tonalkit';
+        code={`import { ThemeProvider, ToastProvider, Button } from '@kuntiwar/tonalkit';
 
 export default function App() {
   return (
@@ -41,8 +41,8 @@ export default function App() {
       <p>The React entry is marked <code>"use client"</code>, so components can be imported from client components in the App Router. Theme variables are rendered inline by <code>ThemeProvider</code>, so there is no flash of unstyled content on the server.</p>
       <CodeBlock
         label="app/layout.tsx"
-        code={`import 'tonalkit/styles.css';
-import { ThemeProvider } from 'tonalkit';
+        code={`import '@kuntiwar/tonalkit/styles.css';
+import { ThemeProvider } from '@kuntiwar/tonalkit';
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -56,8 +56,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       />
 
       <h2 className="docs-h2">Using the theme without React</h2>
-      <p>Tokens, built-in themes and <code>createTheme</code> are also exported from <code>tonalkit/theme</code>, a pure TypeScript entry with no React or DOM dependency. A future React Native package reuses it.</p>
-      <CodeBlock label="theme.ts" code={`import { createTheme, blueTheme, themeToCss } from 'tonalkit/theme';\n\nconst brand = createTheme({ name: 'brand', colors: { primary: '#0b6bcb' } }, blueTheme);\nconsole.log(themeToCss(brand));`} />
+      <p>Tokens, built-in themes and <code>createTheme</code> are also exported from <code>@kuntiwar/tonalkit/theme</code>, a pure TypeScript entry with no React or DOM dependency. A future React Native package reuses it.</p>
+      <CodeBlock label="theme.ts" code={`import { createTheme, blueTheme, themeToCss } from '@kuntiwar/tonalkit/theme';\n\nconst brand = createTheme({ name: 'brand', colors: { primary: '#0b6bcb' } }, blueTheme);\nconsole.log(themeToCss(brand));`} />
 
       <h2 className="docs-h2">Requirements</h2>
       <ul className="docs-list">

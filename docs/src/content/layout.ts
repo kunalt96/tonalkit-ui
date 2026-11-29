@@ -207,7 +207,7 @@ export const layoutPages: DocPage[] = [
         p('useBreakpoint', '() => Breakpoint', undefined, 'The largest breakpoint that currently matches.'),
         p('useBreakpointUp', '(bp: Breakpoint) => boolean', undefined, 'True when the viewport is at least that wide.'),
         p('useMediaQuery', '(query: string) => boolean', undefined, 'Subscribes to any CSS media query. Returns `false` on the server.'),
-        p('breakpoints', '{ xs: 0, sm: 600, md: 840, lg: 1200, xl: 1600 }', undefined, 'The constants (also exported from `tonalkit/theme`).'),
+        p('breakpoints', '{ xs: 0, sm: 600, md: 840, lg: 1200, xl: 1600 }', undefined, 'The constants (also exported from `@kuntiwar/tonalkit/theme`).'),
       ] },
     ],
   },

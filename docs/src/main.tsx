@@ -1,6 +1,6 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import 'tonalkit/styles.css';
+import '@kuntiwar/tonalkit/styles.css';
 import './docs.css';
 import { App } from './App';
 

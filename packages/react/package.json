@@ -1,5 +1,5 @@
 {
-  "name": "tonalkit",
+  "name": "@kuntiwar/tonalkit",
   "version": "1.0.0",
   "description": "Material Design 3 based React UI components with a themeable token system.",
   "license": "MIT",

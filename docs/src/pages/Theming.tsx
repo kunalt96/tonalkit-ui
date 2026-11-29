@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Button, Card, CardActions, CardContent, CardHeader, Checkbox, Chip, Input, ProgressBar, Stack, ThemeProvider, blueTheme, createTheme, darkTheme, themeToCssVars, useTheme, type ThemeColors, type Theme } from 'tonalkit';
+import { Button, Card, CardActions, CardContent, CardHeader, Checkbox, Chip, Input, ProgressBar, Stack, ThemeProvider, blueTheme, createTheme, darkTheme, themeToCssVars, useTheme, type ThemeColors, type Theme } from '@kuntiwar/tonalkit';
 import { CodeBlock } from '../components/CodeBlock';
 import { LiveExample } from '../components/LiveExample';
 import { PropsTable } from '../components/PropsTable';
@@ -35,7 +35,7 @@ function ThemeBuilder() {
   const [tertiary, setTertiary] = useState('#00838f');
   const [dark, setDark] = useState(false);
   const theme = useMemo(() => buildTheme(primary, secondary, tertiary, dark), [primary, secondary, tertiary, dark]);
-  const code = `import { createTheme, blueTheme } from 'tonalkit';
+  const code = `import { createTheme, blueTheme } from '@kuntiwar/tonalkit';
 
 export const myTheme = createTheme(
   {
@@ -169,7 +169,7 @@ export function Theming() {
 
       <h2 className="docs-h2">Switching themes at runtime</h2>
       <p>Pass a controlled <code>theme</code> prop, or use <code>useTheme().setTheme</code> from anywhere below the provider. <code>setTheme</code> accepts a theme object or a built-in name.</p>
-      <CodeBlock label="ThemeSwitcher.tsx" code={`import { useTheme } from 'tonalkit';\n\nfunction ThemeSwitcher() {\n  const { theme, setTheme } = useTheme();\n  return (\n    <select value={theme.name} onChange={(e) => setTheme(e.target.value as 'blue' | 'pink' | 'dark')}>\n      <option value="blue">Blue</option>\n      <option value="pink">Pink</option>\n      <option value="dark">Dark</option>\n    </select>\n  );\n}`} />
+      <CodeBlock label="ThemeSwitcher.tsx" code={`import { useTheme } from '@kuntiwar/tonalkit';\n\nfunction ThemeSwitcher() {\n  const { theme, setTheme } = useTheme();\n  return (\n    <select value={theme.name} onChange={(e) => setTheme(e.target.value as 'blue' | 'pink' | 'dark')}>\n      <option value="blue">Blue</option>\n      <option value="pink">Pink</option>\n      <option value="dark">Dark</option>\n    </select>\n  );\n}`} />
       <LiveExample
         example={{
           title: 'useTheme()',
@@ -218,7 +218,7 @@ export function Theming() {
 }`,
         }}
       />
-      <CodeBlock label="theme.ts" code={`import { createTheme, darkTheme, ThemeProvider } from 'tonalkit';\n\nconst brandDark = createTheme(\n  { name: 'brand-dark', colors: { primary: '#d0a5ff' } },\n  darkTheme, // use another theme as the base\n);\n\n<ThemeProvider theme={brandDark}>…</ThemeProvider>`} />
+      <CodeBlock label="theme.ts" code={`import { createTheme, darkTheme, ThemeProvider } from '@kuntiwar/tonalkit';\n\nconst brandDark = createTheme(\n  { name: 'brand-dark', colors: { primary: '#d0a5ff' } },\n  darkTheme, // use another theme as the base\n);\n\n<ThemeProvider theme={brandDark}>…</ThemeProvider>`} />
 
       <h2 className="docs-h2">Theme builder</h2>
       <p>Pick three colours and see a theme generated live. Copy the generated <code>createTheme</code> code into your project and fine-tune any role.</p>
@@ -251,7 +251,7 @@ export function Theming() {
         p('paintSurface', 'boolean', 'true', 'Paint the theme surface colour behind the wrapper.'),
         p('className / style', 'string / CSSProperties', undefined, 'Applied to the wrapper element.'),
       ] }} />
-      <PropsTable table={{ name: 'Helpers', description: 'Exported from both `tonalkit` and `tonalkit/theme`.', props: [
+      <PropsTable table={{ name: 'Helpers', description: 'Exported from both `@kuntiwar/tonalkit` and `@kuntiwar/tonalkit/theme`.', props: [
         p('createTheme', '(overrides?: DeepPartial<Theme>, base?: Theme) => Theme', undefined, 'Deep-merge overrides onto a base theme (default: `blueTheme`).'),
         p('themeToCssVars', '(theme: Theme) => Record<string, string>', undefined, 'Flat map of CSS custom properties for a theme.'),
         p('themeToCss', '(theme: Theme, selector?: string) => string', undefined, 'CSS text, e.g. for static stylesheets or server-side injection.'),

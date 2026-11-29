@@ -1,6 +1,5 @@
 {
-  "name": "tonalkit-monorepo",
-  "private": true,
+  "name": "tonalkit-ui",
   "version": "1.0.0",
   "description": "TonalKit \u2014 Material Design 3 based React UI library, with documentation site.",
   "workspaces": [
@@ -8,12 +7,12 @@
     "docs"
   ],
   "scripts": {
-    "build": "npm run build -w tonalkit",
-    "typecheck": "npm run typecheck -w tonalkit && npm run build -w tonalkit && npm run typecheck -w tonalkit-docs",
+    "build": "npm run build -w @kuntiwar/tonalkit",
+    "typecheck": "npm run typecheck -w @kuntiwar/tonalkit && npm run build -w @kuntiwar/tonalkit && npm run typecheck -w tonalkit-docs",
     "dev:docs": "npm run dev -w tonalkit-docs",
-    "build:docs": "npm run build -w tonalkit && npm run build -w tonalkit-docs",
+    "build:docs": "npm run build -w @kuntiwar/tonalkit && npm run build -w tonalkit-docs",
     "gen:themes": "esbuild packages/react/scripts/gen-themes.mjs --bundle --platform=node --format=esm --log-level=error --outfile=.gen-themes.tmp.mjs && node .gen-themes.tmp.mjs && rm .gen-themes.tmp.mjs",
-    "release": "npm run build && npm publish -w tonalkit --access public",
+    "release": "npm run build && npm publish -w @kuntiwar/tonalkit --access public",
     "verify": "npm run typecheck && npm run build:docs",
     "set-repo": "node scripts/set-repo.mjs"
   },

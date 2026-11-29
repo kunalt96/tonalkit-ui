@@ -1,14 +1,14 @@
-# tonalkit
+# @kuntiwar/tonalkit
 
 Material Design 3 for React: a token-driven theme system, layout primitives and 30+ accessible components.
 
 ```bash
-npm install tonalkit
+npm install @kuntiwar/tonalkit
 ```
 
 ```tsx
-import { ThemeProvider, ToastProvider, Button, Input } from 'tonalkit';
-import 'tonalkit/styles.css';
+import { ThemeProvider, ToastProvider, Button, Input } from '@kuntiwar/tonalkit';
+import '@kuntiwar/tonalkit/styles.css';
 
 export default function App() {
   return (
@@ -22,12 +22,12 @@ export default function App() {
 }
 ```
 
-Requires React 18+. Import `tonalkit/styles.css` once. All styles live in a CSS cascade layer called `tonalkit`, so your own CSS always wins.
+Requires React 18+. Import `@kuntiwar/tonalkit/styles.css` once. All styles live in a CSS cascade layer called `tonalkit`, so your own CSS always wins.
 
 ## Theming
 
 ```tsx
-import { createTheme, darkTheme, ThemeProvider, useTheme } from 'tonalkit';
+import { createTheme, darkTheme, ThemeProvider, useTheme } from '@kuntiwar/tonalkit';
 
 const brand = createTheme({ name: 'brand', colors: { primary: '#7b1fa2', onPrimary: '#fff' } }); // base: blue theme
 const brandDark = createTheme({ name: 'brand-dark', colors: { primary: '#d0a5ff' } }, darkTheme);
@@ -39,7 +39,7 @@ const { theme, setTheme } = useTheme();
 setTheme('dark'); // or a theme object
 ```
 
-Tokens (colours, type scale, shape, elevation, motion, z-index, spacing) become CSS variables prefixed `--tk-`, e.g. `var(--tk-color-primary)`, `var(--tk-radius-md)`, `var(--tk-type-body-medium)`. The pure TypeScript entry `tonalkit/theme` has no React or DOM dependency.
+Tokens (colours, type scale, shape, elevation, motion, z-index, spacing) become CSS variables prefixed `--tk-`, e.g. `var(--tk-color-primary)`, `var(--tk-radius-md)`, `var(--tk-type-body-medium)`. The pure TypeScript entry `@kuntiwar/tonalkit/theme` has no React or DOM dependency.
 
 ## What's included
 
