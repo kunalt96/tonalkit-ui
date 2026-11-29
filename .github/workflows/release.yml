@@ -13,9 +13,8 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 24
           cache: npm
-          registry-url: https://registry.npmjs.org
 
       - run: npm ci
 
@@ -30,17 +29,13 @@ jobs:
       - name: Verify (typecheck + build library and docs)
         run: npm run verify
 
-      - name: Publish to npm (with provenance, public repo)
+      - name: Publish to npm (OIDC Trusted Publishing, public repo)
         if: ${{ github.event.repository.private == false }}
-        run: npm publish -w tonalkit --access public --provenance
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: npm publish -w @kuntiwar/tonalkit --access public --provenance
 
-      - name: Publish to npm (private repo, no provenance)
+      - name: Publish to npm (OIDC Trusted Publishing, private repo)
         if: ${{ github.event.repository.private == true }}
-        run: npm publish -w tonalkit --access public
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: npm publish -w @kuntiwar/tonalkit --access public
 
       - name: GitHub release notes from CHANGELOG
         run: |
