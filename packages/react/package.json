@@ -1,6 +1,6 @@
 {
   "name": "@kuntiwar/tonalkit",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Material Design 3 based React UI components with a themeable token system.",
   "license": "MIT",
   "type": "module",
@@ -41,6 +41,7 @@
   ],
   "scripts": {
     "build": "tsup && node scripts/build-css.mjs",
+    "dev": "tsup --watch --onSuccess \"node scripts/build-css.mjs\"",
     "typecheck": "tsc --noEmit",
     "prepublishOnly": "npm run build"
   },

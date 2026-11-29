@@ -6,6 +6,7 @@ import { GettingStarted } from './pages/GettingStarted';
 import { Home } from './pages/Home';
 import { Theming } from './pages/Theming';
 import { href, useRoute } from './router';
+import { Contributing } from './pages/Contributing';
 
 const REPO = 'https://github.com/kunalt96/tonalkit-ui';
 
@@ -48,6 +49,7 @@ export function App() {
   if (route.startsWith('/components/')) page = <ComponentPage slug={route.replace('/components/', '')} />;
   else if (route === '/installation') page = <div className="docs-main-inner"><GettingStarted /></div>;
   else if (route === '/theming') page = <Theming />;
+  else if (route === '/contributing') page = <Contributing />;
   else page = <Home />;
 
   const search = (
@@ -68,6 +70,7 @@ export function App() {
             { label: 'Docs', href: href('/installation'), active: route === '/installation' },
             { label: 'Components', href: href('/components/button'), active: route.startsWith('/components') },
             { label: 'Theming', href: href('/theming'), active: route === '/theming' },
+            { label: 'Contributing', href: href('/contributing'), active: route === '/contributing' }
           ]}
           actions={
             <>
@@ -87,7 +90,7 @@ export function App() {
           <Sidebar dense variant="temporary" open={menu} onClose={() => setMenu(false)} items={items} activeId={route} header={search} />
           <main className="docs-main">{page}</main>
         </div>
-        <footer className="docs-footer">TonalKit v1.0.0 · MIT License · Built with Material Design 3 principles</footer>
+        <footer className="docs-footer">TonalKit v1.0.2 · MIT License · Built with Material Design 3 principles</footer>
       </ToastProvider>
     </ThemeProvider>
   );
