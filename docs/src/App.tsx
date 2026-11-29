@@ -7,7 +7,7 @@ import { Home } from './pages/Home';
 import { Theming } from './pages/Theming';
 import { href, useRoute } from './router';
 
-const REPO = 'https://github.com/your-org/tonalkit';
+const REPO = 'https://github.com/kunalt96/tonalkit-ui';
 
 function initialTheme(): BuiltInThemeName {
   try {

@@ -1,0 +1,52 @@
+name: Release
+# Publishes to npm and creates a GitHub release when you push a tag like v1.0.0.
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write   # create the GitHub release
+  id-token: write   # npm provenance (public repositories)
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          registry-url: https://registry.npmjs.org
+
+      - run: npm ci
+
+      - name: Tag must match package version
+        run: |
+          PKG=$(node -p "require('./packages/react/package.json').version")
+          TAG="${GITHUB_REF_NAME#v}"
+          if [ "$PKG" != "$TAG" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match packages/react/package.json version $PKG"; exit 1
+          fi
+
+      - name: Verify (typecheck + build library and docs)
+        run: npm run verify
+
+      - name: Publish to npm (with provenance, public repo)
+        if: ${{ github.event.repository.private == false }}
+        run: npm publish -w tonalkit --access public --provenance
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+
+      - name: Publish to npm (private repo, no provenance)
+        if: ${{ github.event.repository.private == true }}
+        run: npm publish -w tonalkit --access public
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+
+      - name: GitHub release notes from CHANGELOG
+        run: |
+          VER="${GITHUB_REF_NAME#v}"
+          awk -v v="$VER" '$0 ~ "^## "v"$" {f=1; next} /^## / {f=0} f' CHANGELOG.md > release-notes.md
+          [ -s release-notes.md ] || echo "Release $VER" > release-notes.md
+          gh release create "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --notes-file release-notes.md
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

@@ -61,12 +61,12 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/your-org/tonalkit.git",
+    "url": "git+https://github.com/kunalt96/tonalkit-ui.git",
     "directory": "packages/react"
   },
   "bugs": {
-    "url": "https://github.com/your-org/tonalkit/issues"
+    "url": "https://github.com/kunalt96/tonalkit-ui/issues"
   },
-  "homepage": "https://your-org.github.io/tonalkit/",
+  "homepage": "https://kunalt96.github.io/tonalkit-ui/",
   "author": "TonalKit contributors"
 }
