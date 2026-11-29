@@ -1,0 +1,10 @@
+.tk-modal { position: fixed; inset: 0; z-index: var(--tk-z-modal, 300); }
+.tk-modal__backdrop { position: absolute; inset: 0; background: color-mix(in srgb, var(--tk-color-scrim) 32%, transparent); opacity: 0; transition: opacity var(--tk-duration-short4) var(--tk-easing-standard); }
+.tk-modal--open .tk-modal__backdrop { opacity: 1; }
+.tk-modal__wrap { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 24px; overflow-y: auto; }
+.tk-modal__panel { position: relative; display: flex; flex-direction: column; width: 100%; max-height: 100%; border-radius: var(--tk-radius-xl); background: var(--tk-color-surface-container-high); color: var(--tk-color-on-surface); box-shadow: var(--tk-elevation-3); outline: none; opacity: 0; transform: scale(0.92) translateY(8px); transition: opacity var(--tk-duration-short4) var(--tk-easing-standard), transform var(--tk-duration-medium2) var(--tk-easing-emphasized-decelerate); }
+.tk-modal--open .tk-modal__panel { opacity: 1; transform: none; }
+.tk-modal__panel--sm { max-width: 400px; } .tk-modal__panel--md { max-width: 560px; } .tk-modal__panel--lg { max-width: 800px; } .tk-modal__panel--xl { max-width: 1100px; }
+.tk-modal__panel--fullscreen { max-width: none; height: 100%; border-radius: 0; }
+.tk-modal:has(.tk-modal__panel--fullscreen) .tk-modal__wrap { padding: 0; }
+@media (max-width: 599px) { .tk-modal__wrap { padding: 16px; } }

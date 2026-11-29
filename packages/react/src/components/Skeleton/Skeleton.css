@@ -1,0 +1,9 @@
+.tk-skeleton { display: block; position: relative; overflow: hidden; background: var(--tk-color-surface-container-highest); }
+.tk-skeleton--text { height: 1em; margin: 0.35em 0; border-radius: var(--tk-radius-xs); width: 100%; }
+.tk-skeleton--rect { width: 100%; height: 120px; } .tk-skeleton--rounded { width: 100%; height: 120px; border-radius: var(--tk-radius-md); }
+.tk-skeleton--circle { width: 40px; height: 40px; border-radius: 50%; }
+.tk-skeleton--pulse { animation: tk-skeleton-pulse 1.6s ease-in-out infinite; }
+@keyframes tk-skeleton-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
+.tk-skeleton--wave::after { content: ''; position: absolute; inset: 0; transform: translateX(-100%); background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--tk-color-surface) 60%, transparent), transparent); animation: tk-skeleton-wave 1.6s linear infinite; }
+@keyframes tk-skeleton-wave { to { transform: translateX(100%); } }
+.tk-skeleton-lines { display: block; }

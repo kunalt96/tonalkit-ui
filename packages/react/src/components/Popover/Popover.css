@@ -1,0 +1,2 @@
+.tk-popover-anchor { display: inline-flex; max-width: 100%; }
+.tk-popover { z-index: var(--tk-z-popover, 400); min-width: 120px; max-width: min(360px, calc(100vw - 16px)); padding: 16px; border-radius: var(--tk-radius-md); background: var(--tk-color-surface-container); color: var(--tk-color-on-surface); box-shadow: var(--tk-elevation-2); font: var(--tk-type-body-medium); animation: tk-fade-in var(--tk-duration-short4) var(--tk-easing-standard); outline: none; }

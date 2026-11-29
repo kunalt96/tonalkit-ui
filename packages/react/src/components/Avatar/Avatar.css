@@ -1,0 +1,9 @@
+.tk-avatar { position: relative; display: inline-flex; align-items: center; justify-content: center; flex: none; width: var(--tk-avatar-size, 40px); height: var(--tk-avatar-size, 40px); border-radius: 50%; background: var(--tk-cc, var(--tk-color-secondary-container)); color: var(--tk-on-cc, var(--tk-color-on-secondary-container)); font-size: calc(var(--tk-avatar-size, 40px) * 0.4); font-weight: 500; line-height: 1; user-select: none; vertical-align: middle; }
+.tk-avatar--rounded { border-radius: var(--tk-radius-md); }
+.tk-avatar__img { width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
+.tk-avatar__status { position: absolute; right: 0; bottom: 0; width: max(8px, 24%); height: max(8px, 24%); border-radius: 50%; box-shadow: 0 0 0 2px var(--tk-color-surface); background: var(--tk-color-outline); }
+.tk-avatar__status--online { background: var(--tk-color-success); } .tk-avatar__status--busy { background: var(--tk-color-error); } .tk-avatar__status--away { background: var(--tk-color-warning); }
+.tk-avatar-group { display: inline-flex; flex-direction: row; }
+.tk-avatar-group > .tk-avatar { box-shadow: 0 0 0 2px var(--tk-color-surface); }
+.tk-avatar-group > .tk-avatar + .tk-avatar { margin-inline-start: -10px; }
+.tk-avatar--more { background: var(--tk-color-surface-container-highest); color: var(--tk-color-on-surface-variant); }

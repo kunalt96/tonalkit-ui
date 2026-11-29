@@ -1,0 +1,29 @@
+.tk-cal { display: inline-flex; flex-direction: column; width: 328px; max-width: 100%; padding: 12px; border-radius: var(--tk-radius-xl); background: var(--tk-color-surface-container-high); color: var(--tk-color-on-surface); font: var(--tk-type-body-medium); user-select: none; }
+.tk-cal--disabled { opacity: 0.38; pointer-events: none; }
+.tk-cal__header { display: flex; align-items: center; justify-content: space-between; padding: 0 0 8px 12px; min-height: 48px; }
+.tk-cal__title { display: inline-flex; align-items: center; gap: 4px; padding: 8px 8px 8px 4px; border: 0; border-radius: var(--tk-radius-full); background: none; color: var(--tk-color-on-surface-variant); font: var(--tk-type-title-small); cursor: pointer; }
+.tk-cal__title:hover { background: color-mix(in srgb, var(--tk-color-on-surface-variant) 8%, transparent); } .tk-cal__title:focus-visible, .tk-cal__navbtn:focus-visible, .tk-cal__year:focus-visible, .tk-cal__today:focus-visible { outline: 3px solid var(--tk-color-secondary); outline-offset: 1px; }
+.tk-cal__nav { display: flex; gap: 0; }
+.tk-cal__navbtn { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--tk-color-on-surface-variant); cursor: pointer; }
+.tk-cal__navbtn:hover:not(:disabled) { background: color-mix(in srgb, var(--tk-color-on-surface-variant) 8%, transparent); } .tk-cal__navbtn:disabled { opacity: 0.38; cursor: default; }
+.tk-cal__row { display: grid; grid-template-columns: repeat(7, 1fr); }
+.tk-cal__weekday { display: flex; align-items: center; justify-content: center; height: 40px; font: var(--tk-type-body-large); color: var(--tk-color-on-surface); }
+.tk-cal__cell { position: relative; display: flex; align-items: center; justify-content: center; height: 40px; }
+.tk-cal__cell--range { background: var(--tk-color-secondary-container); }
+.tk-cal__cell--range-start { background: linear-gradient(90deg, transparent 50%, var(--tk-color-secondary-container) 50%); } .tk-cal__cell--range-end { background: linear-gradient(90deg, var(--tk-color-secondary-container) 50%, transparent 50%); }
+[dir='rtl'] .tk-cal__cell--range-start { background: linear-gradient(270deg, transparent 50%, var(--tk-color-secondary-container) 50%); } [dir='rtl'] .tk-cal__cell--range-end { background: linear-gradient(270deg, var(--tk-color-secondary-container) 50%, transparent 50%); }
+.tk-cal__day { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--tk-color-on-surface); font: var(--tk-type-body-large); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.tk-cal__day:hover:not(:disabled):not(.tk-cal__day--selected) { background: color-mix(in srgb, var(--tk-color-on-surface) 8%, transparent); }
+.tk-cal__day:focus-visible { outline: 3px solid var(--tk-color-secondary); outline-offset: -1px; z-index: 1; }
+.tk-cal__day--today { box-shadow: inset 0 0 0 1px var(--tk-color-outline); }
+.tk-cal__day--outside { color: var(--tk-color-on-surface-variant); opacity: 0.6; }
+.tk-cal__day--selected { background: var(--tk-color-primary); color: var(--tk-color-on-primary); box-shadow: none; opacity: 1; }
+.tk-cal__day:disabled { opacity: 0.38; cursor: not-allowed; text-decoration: line-through; }
+.tk-cal__years { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px 0; max-height: 280px; overflow-y: auto; padding: 4px 0; }
+.tk-cal__year { height: 36px; border: 0; border-radius: var(--tk-radius-full); background: none; color: var(--tk-color-on-surface); font: var(--tk-type-body-large); cursor: pointer; margin-inline: auto; width: 72px; }
+.tk-cal__year:hover { background: color-mix(in srgb, var(--tk-color-on-surface) 8%, transparent); }
+.tk-cal__year--today { box-shadow: inset 0 0 0 1px var(--tk-color-outline); }
+.tk-cal__year--selected { background: var(--tk-color-primary); color: var(--tk-color-on-primary); box-shadow: none; }
+.tk-cal__footer { display: flex; justify-content: flex-end; padding-top: 8px; }
+.tk-cal__today { padding: 8px 16px; border: 0; border-radius: var(--tk-radius-full); background: none; color: var(--tk-color-primary); font: var(--tk-type-label-large); cursor: pointer; }
+.tk-cal__today:hover:not(:disabled) { background: color-mix(in srgb, var(--tk-color-primary) 8%, transparent); } .tk-cal__today:disabled { opacity: 0.38; }

@@ -1,0 +1,21 @@
+.tk-root { font: var(--tk-type-body-medium); color: var(--tk-color-on-surface); -webkit-font-smoothing: antialiased; -webkit-text-size-adjust: 100%; }
+.tk-root--surface { background-color: var(--tk-color-surface); }
+.tk-root, .tk-root *, .tk-root *::before, .tk-root *::after { box-sizing: border-box; }
+.tk-portal { display: contents; }
+.tk-visually-hidden { position: absolute !important; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .tk-root, .tk-root *, .tk-root *::before, .tk-root *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+
+/* Colour role helpers: set --tk-c (main), --tk-on-c, --tk-cc (container), --tk-on-cc on a component root. */
+.tk-c-primary   { --tk-c: var(--tk-color-primary);   --tk-on-c: var(--tk-color-on-primary);   --tk-cc: var(--tk-color-primary-container);   --tk-on-cc: var(--tk-color-on-primary-container); }
+.tk-c-secondary { --tk-c: var(--tk-color-secondary); --tk-on-c: var(--tk-color-on-secondary); --tk-cc: var(--tk-color-secondary-container); --tk-on-cc: var(--tk-color-on-secondary-container); }
+.tk-c-tertiary  { --tk-c: var(--tk-color-tertiary);  --tk-on-c: var(--tk-color-on-tertiary);  --tk-cc: var(--tk-color-tertiary-container);  --tk-on-cc: var(--tk-color-on-tertiary-container); }
+.tk-c-error     { --tk-c: var(--tk-color-error);     --tk-on-c: var(--tk-color-on-error);     --tk-cc: var(--tk-color-error-container);     --tk-on-cc: var(--tk-color-on-error-container); }
+.tk-c-success   { --tk-c: var(--tk-color-success);   --tk-on-c: var(--tk-color-on-success);   --tk-cc: var(--tk-color-success-container);   --tk-on-cc: var(--tk-color-on-success-container); }
+.tk-c-warning   { --tk-c: var(--tk-color-warning);   --tk-on-c: var(--tk-color-on-warning);   --tk-cc: var(--tk-color-warning-container);   --tk-on-cc: var(--tk-color-on-warning-container); }
+.tk-c-info      { --tk-c: var(--tk-color-info);      --tk-on-c: var(--tk-color-on-info);      --tk-cc: var(--tk-color-info-container);      --tk-on-cc: var(--tk-color-on-info-container); }
+
+/* Shared keyframes */
+@keyframes tk-rotate { to { transform: rotate(360deg); } }
+@keyframes tk-fade-in { from { opacity: 0; } to { opacity: 1; } }

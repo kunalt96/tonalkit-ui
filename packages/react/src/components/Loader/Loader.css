@@ -1,0 +1,23 @@
+.tk-spinner { display: inline-block; flex: none; width: var(--tk-spinner-size, 24px); height: var(--tk-spinner-size, 24px); color: var(--tk-c, var(--tk-color-primary)); animation: tk-rotate 1.4s linear infinite; }
+.tk-spinner svg { display: block; width: 100%; height: 100%; }
+.tk-spinner circle { fill: none; stroke: currentColor; stroke-width: 4; stroke-linecap: round; stroke-dasharray: 80 126; animation: tk-spinner-dash 1.4s ease-in-out infinite; }
+@keyframes tk-spinner-dash {
+  0% { stroke-dasharray: 1 126; stroke-dashoffset: 0; }
+  50% { stroke-dasharray: 80 126; stroke-dashoffset: -30; }
+  100% { stroke-dasharray: 80 126; stroke-dashoffset: -124; }
+}
+.tk-loader { display: inline-flex; align-items: center; gap: 12px; color: var(--tk-c, var(--tk-color-primary)); --_s: 24px; }
+.tk-loader--sm { --_s: 16px; } .tk-loader--lg { --_s: 40px; }
+.tk-loader__label { font: var(--tk-type-body-medium); color: var(--tk-color-on-surface-variant); }
+.tk-loader__anim { display: inline-flex; align-items: center; justify-content: center; gap: calc(var(--_s) * 0.18); height: var(--_s); min-width: var(--_s); }
+.tk-loader__anim i { display: block; background: currentColor; }
+.tk-loader__anim--dots i { width: calc(var(--_s) * 0.3); height: calc(var(--_s) * 0.3); border-radius: 50%; animation: tk-dots 1.2s ease-in-out infinite both; }
+.tk-loader__anim--dots i:nth-child(2) { animation-delay: 0.16s; } .tk-loader__anim--dots i:nth-child(3) { animation-delay: 0.32s; }
+@keyframes tk-dots { 0%, 80%, 100% { transform: scale(0.4); opacity: 0.4; } 40% { transform: scale(1); opacity: 1; } }
+.tk-loader__anim--bars i { width: calc(var(--_s) * 0.18); height: 100%; border-radius: 2px; animation: tk-bars 1s ease-in-out infinite; }
+.tk-loader__anim--bars i:nth-child(2) { animation-delay: 0.15s; } .tk-loader__anim--bars i:nth-child(3) { animation-delay: 0.3s; }
+@keyframes tk-bars { 0%, 100% { transform: scaleY(0.35); } 50% { transform: scaleY(1); } }
+.tk-loader__anim--pulse { position: relative; width: var(--_s); }
+.tk-loader__anim--pulse i { position: absolute; width: var(--_s); height: var(--_s); border-radius: 50%; opacity: 0; animation: tk-pulse 1.6s ease-out infinite; }
+.tk-loader__anim--pulse i:nth-child(2) { animation-delay: 0.5s; } .tk-loader__anim--pulse i:nth-child(3) { display: none; }
+@keyframes tk-pulse { 0% { transform: scale(0.2); opacity: 0.8; } 100% { transform: scale(1); opacity: 0; } }

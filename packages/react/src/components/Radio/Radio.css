@@ -1,0 +1,16 @@
+.tk-radio-group__label { font: var(--tk-type-title-small); color: var(--tk-color-on-surface-variant); margin-bottom: 4px; }
+.tk-radio-group__items { display: flex; flex-direction: column; }
+.tk-radio-group--horizontal .tk-radio-group__items { flex-direction: row; flex-wrap: wrap; column-gap: 16px; }
+.tk-radio { display: inline-flex; align-items: flex-start; gap: 4px; cursor: pointer; font: var(--tk-type-body-large); color: var(--tk-color-on-surface); -webkit-tap-highlight-color: transparent; }
+.tk-radio--disabled { cursor: not-allowed; opacity: 0.38; }
+.tk-radio__control { position: relative; display: inline-flex; flex: none; align-items: center; justify-content: center; width: 40px; height: 40px; --_on: var(--tk-c, var(--tk-color-primary)); }
+.tk-radio__input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: inherit; z-index: 1; }
+.tk-radio__control::before { content: ''; position: absolute; inset: 0; border-radius: 50%; background: var(--_on); opacity: 0; transition: opacity var(--tk-duration-short2) var(--tk-easing-standard); }
+.tk-radio:hover .tk-radio__control::before { opacity: 0.08; }
+.tk-radio__circle { position: relative; width: 20px; height: 20px; border-radius: 50%; box-shadow: inset 0 0 0 2px var(--tk-color-on-surface-variant); transition: box-shadow var(--tk-duration-short3) var(--tk-easing-standard); }
+.tk-radio__circle::after { content: ''; position: absolute; inset: 5px; border-radius: 50%; background: var(--_on); transform: scale(0); transition: transform var(--tk-duration-short3) var(--tk-easing-emphasized); }
+.tk-radio__input:checked ~ .tk-radio__circle { box-shadow: inset 0 0 0 2px var(--_on); }
+.tk-radio__input:checked ~ .tk-radio__circle::after { transform: scale(1); }
+.tk-radio__input:focus-visible ~ .tk-radio__circle { outline: 3px solid var(--tk-color-secondary); outline-offset: 3px; }
+.tk-radio__text { display: inline-flex; flex-direction: column; padding-top: 6px; }
+.tk-radio__desc { font: var(--tk-type-body-small); color: var(--tk-color-on-surface-variant); }

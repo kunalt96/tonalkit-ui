@@ -1,0 +1,12 @@
+.tk-menu { z-index: var(--tk-z-popover, 400); min-width: 200px; max-width: 320px; padding: 8px 0; border-radius: var(--tk-radius-xs); background: var(--tk-color-surface-container); color: var(--tk-color-on-surface); box-shadow: var(--tk-elevation-2); font: var(--tk-type-label-large); animation: tk-fade-in var(--tk-duration-short3) var(--tk-easing-standard); outline: none; }
+.tk-menu__item { position: relative; display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 0 12px; cursor: pointer; outline: none; user-select: none; }
+.tk-menu__item::before { content: ''; position: absolute; inset: 0; background: currentColor; opacity: 0; pointer-events: none; }
+.tk-menu__item:hover::before, .tk-menu__item:focus-visible::before, .tk-menu__item:focus::before { opacity: 0.08; }
+.tk-menu__item:active::before { opacity: 0.1; }
+.tk-menu__item--danger { color: var(--tk-color-error); }
+.tk-menu__item--disabled { opacity: 0.38; cursor: not-allowed; }
+.tk-menu__icon { display: inline-flex; width: 24px; height: 24px; flex: none; color: var(--tk-color-on-surface-variant); } .tk-menu__item--danger .tk-menu__icon { color: inherit; }
+.tk-menu__label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tk-menu__shortcut { flex: none; color: var(--tk-color-on-surface-variant); font: var(--tk-type-label-medium); }
+.tk-menu__divider { height: 1px; margin: 8px 0; background: var(--tk-color-outline-variant); }
+.tk-menu__heading { padding: 8px 12px 4px; font: var(--tk-type-label-small); color: var(--tk-color-on-surface-variant); text-transform: uppercase; letter-spacing: 0.06em; }

@@ -1,0 +1,25 @@
+.tk-stepper { display: flex; margin: 0; padding: 0; list-style: none; font: var(--tk-type-body-medium); }
+.tk-stepper--horizontal { flex-direction: row; align-items: flex-start; }
+.tk-stepper--vertical { flex-direction: column; }
+.tk-step { position: relative; --_ind: var(--tk-color-surface-container-highest); --_on: var(--tk-color-on-surface-variant); }
+.tk-step--active { --_ind: var(--tk-color-primary); --_on: var(--tk-color-on-primary); }
+.tk-step--completed { --_ind: var(--tk-color-primary); --_on: var(--tk-color-on-primary); }
+.tk-step--error { --_ind: var(--tk-color-error); --_on: var(--tk-color-on-error); }
+.tk-stepper--horizontal .tk-step { flex: 1; display: flex; align-items: flex-start; }
+.tk-stepper--horizontal .tk-step--last { flex: none; }
+.tk-stepper--horizontal .tk-step:not(.tk-step--last)::after { content: ''; flex: 1; height: 1px; min-width: 16px; margin: 12px 8px 0; background: var(--tk-color-outline-variant); }
+.tk-stepper--horizontal .tk-step--completed:not(.tk-step--last)::after { background: var(--tk-color-primary); }
+.tk-step__head { display: flex; align-items: flex-start; gap: 12px; padding: 0; margin: 0; border: 0; background: none; color: inherit; font: inherit; text-align: start; }
+button.tk-step__head { cursor: pointer; border-radius: var(--tk-radius-sm); } button.tk-step__head:focus-visible { outline: 3px solid var(--tk-color-secondary); outline-offset: 4px; }
+.tk-step__indicator { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--_ind); color: var(--_on); font: var(--tk-type-label-medium); transition: background-color var(--tk-duration-short4) var(--tk-easing-standard); }
+.tk-step__labels { display: flex; flex-direction: column; padding-top: 2px; }
+.tk-step__label { font: var(--tk-type-title-small); color: var(--tk-color-on-surface-variant); }
+.tk-step--active .tk-step__label, .tk-step--completed .tk-step__label { color: var(--tk-color-on-surface); }
+.tk-step--error .tk-step__label { color: var(--tk-color-error); }
+.tk-step__desc { font: var(--tk-type-body-small); color: var(--tk-color-on-surface-variant); }
+.tk-stepper--alt .tk-step__head { flex-direction: column; align-items: center; text-align: center; }
+.tk-stepper--alt .tk-step { flex-direction: row; }
+.tk-stepper--vertical .tk-step__body { margin-inline-start: 12px; padding-inline-start: 24px; border-inline-start: 1px solid var(--tk-color-outline-variant); min-height: 16px; }
+.tk-stepper--vertical .tk-step--last .tk-step__body { border-inline-start-color: transparent; }
+.tk-stepper--vertical .tk-step--completed .tk-step__body { border-inline-start-color: var(--tk-color-primary); }
+.tk-step__content { padding: 8px 0 16px; }

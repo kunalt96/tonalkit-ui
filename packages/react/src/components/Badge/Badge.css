@@ -1,0 +1,17 @@
+.tk-badge-anchor { position: relative; display: inline-flex; flex: none; vertical-align: middle; }
+.tk-badge { display: inline-flex; align-items: center; justify-content: center; min-width: 16px; height: 16px; padding: 0 4px; border-radius: var(--tk-radius-full); background: var(--tk-c, var(--tk-color-error)); color: var(--tk-on-c, var(--tk-color-on-error)); font: var(--tk-type-label-small); line-height: 1; white-space: nowrap; transition: transform var(--tk-duration-short3) var(--tk-easing-standard); }
+.tk-badge--dot { min-width: 6px; width: 6px; height: 6px; padding: 0; }
+.tk-badge--hidden { transform: scale(0); }
+.tk-badge--anchored { position: absolute; z-index: 1; transform-origin: center; }
+.tk-badge--top-end { top: 0; right: 0; transform: translate(50%, -50%); }
+.tk-badge--top-start { top: 0; left: 0; transform: translate(-50%, -50%); }
+.tk-badge--bottom-end { bottom: 0; right: 0; transform: translate(50%, 50%); }
+.tk-badge--bottom-start { bottom: 0; left: 0; transform: translate(-50%, 50%); }
+.tk-badge--circular.tk-badge--top-end { top: 14%; right: 14%; }
+.tk-badge--circular.tk-badge--top-start { top: 14%; left: 14%; }
+.tk-badge--circular.tk-badge--bottom-end { bottom: 14%; right: 14%; }
+.tk-badge--circular.tk-badge--bottom-start { bottom: 14%; left: 14%; }
+.tk-badge--hidden.tk-badge--top-end { transform: translate(50%, -50%) scale(0); }
+.tk-badge--hidden.tk-badge--top-start { transform: translate(-50%, -50%) scale(0); }
+.tk-badge--hidden.tk-badge--bottom-end { transform: translate(50%, 50%) scale(0); }
+.tk-badge--hidden.tk-badge--bottom-start { transform: translate(-50%, 50%) scale(0); }

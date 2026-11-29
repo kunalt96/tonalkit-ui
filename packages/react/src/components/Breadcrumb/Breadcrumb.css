@@ -1,0 +1,12 @@
+.tk-breadcrumb { font: var(--tk-type-body-medium); }
+.tk-breadcrumb__list { display: flex; flex-wrap: wrap; align-items: center; margin: 0; padding: 0; list-style: none; gap: 4px; }
+.tk-breadcrumb__item { display: inline-flex; align-items: center; gap: 4px; }
+.tk-breadcrumb__link, .tk-breadcrumb__text, .tk-breadcrumb__current { display: inline-flex; align-items: center; gap: 6px; padding: 4px 6px; border-radius: var(--tk-radius-xs); }
+.tk-breadcrumb__link { color: var(--tk-color-primary); text-decoration: none; cursor: pointer; }
+.tk-breadcrumb__link:hover { text-decoration: underline; background: color-mix(in srgb, var(--tk-color-primary) 8%, transparent); }
+.tk-breadcrumb__link:focus-visible, .tk-breadcrumb__ellipsis:focus-visible { outline: 2px solid var(--tk-color-secondary); }
+.tk-breadcrumb__text { color: var(--tk-color-on-surface-variant); } .tk-breadcrumb__current { color: var(--tk-color-on-surface); font-weight: 500; }
+.tk-breadcrumb__sep { display: inline-flex; color: var(--tk-color-on-surface-variant); }
+.tk-breadcrumb__link svg, .tk-breadcrumb__text svg, .tk-breadcrumb__current svg { width: 18px; height: 18px; }
+.tk-breadcrumb__ellipsis { padding: 0 8px; height: 24px; border: 0; border-radius: var(--tk-radius-xs); background: var(--tk-color-surface-container-high); color: var(--tk-color-on-surface-variant); cursor: pointer; font: inherit; line-height: 1; }
+.tk-breadcrumb__ellipsis:hover { background: var(--tk-color-surface-container-highest); }

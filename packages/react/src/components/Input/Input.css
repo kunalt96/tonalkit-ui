@@ -1,0 +1,58 @@
+.tk-field { display: inline-flex; flex-direction: column; min-width: 0; max-width: 100%; vertical-align: top; width: 240px; }
+.tk-field--full { display: flex; width: 100%; }
+.tk-field__container { position: relative; display: flex; align-items: center; min-height: 56px; padding: 0 16px; gap: 12px; border-radius: var(--tk-radius-xs); cursor: text; color: var(--tk-color-on-surface); }
+.tk-field--sm .tk-field__container { min-height: 40px; }
+.tk-field__control { position: relative; flex: 1; min-width: 0; align-self: stretch; display: flex; align-items: center; }
+.tk-field__input { width: 100%; min-width: 0; height: 100%; margin: 0; padding: 0; border: 0; outline: 0; background: transparent; font: var(--tk-type-body-large); letter-spacing: var(--tk-tracking-body-large); color: var(--tk-color-on-surface); caret-color: var(--tk-color-primary); text-overflow: ellipsis; }
+.tk-field__input::placeholder { color: var(--tk-color-on-surface-variant); opacity: 0; transition: opacity var(--tk-duration-short3) var(--tk-easing-standard); }
+.tk-field--float .tk-field__input::placeholder, .tk-field:not(.tk-field--has-label) .tk-field__input::placeholder { opacity: 1; }
+.tk-field__input::-ms-reveal { display: none; }
+.tk-field__label { position: absolute; left: 0; top: 50%; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; transform: translateY(-50%); transform-origin: left top; font: var(--tk-type-body-large); color: var(--tk-color-on-surface-variant); pointer-events: none; transition: top var(--tk-duration-short4) var(--tk-easing-standard), transform var(--tk-duration-short4) var(--tk-easing-standard), color var(--tk-duration-short4) var(--tk-easing-standard), max-width var(--tk-duration-short4) var(--tk-easing-standard); }
+.tk-field--float .tk-field__label { top: 0; transform: translateY(-50%) scale(0.75); max-width: 133%; }
+.tk-field--focused .tk-field__label { color: var(--tk-color-primary); }
+.tk-field--error .tk-field__label { color: var(--tk-color-error); }
+
+/* outlined */
+.tk-field__outline { position: absolute; inset: -5px 0 0; margin: 0; padding: 0 12px; min-width: 0; border: 1px solid var(--tk-color-outline); border-radius: inherit; pointer-events: none; transition: border-color var(--tk-duration-short3) var(--tk-easing-standard); }
+.tk-field--outlined:not(.tk-field--has-label) .tk-field__outline { inset: 0; }
+.tk-field__legend { display: block; float: unset; width: auto; max-width: 0.01px; height: 11px; padding: 0; visibility: hidden; font-size: 0.75em; white-space: nowrap; transition: max-width var(--tk-duration-short2) var(--tk-easing-standard); }
+.tk-field__legend > span { display: inline-block; padding: 0 5px; opacity: 0; visibility: visible; }
+.tk-field--float .tk-field__legend { max-width: 100%; transition-delay: 40ms; }
+.tk-field--outlined:hover .tk-field__outline { border-color: var(--tk-color-on-surface); }
+.tk-field--outlined.tk-field--focused .tk-field__outline { border-width: 2px; border-color: var(--tk-color-primary); padding: 0 11px; }
+.tk-field--outlined.tk-field--error .tk-field__outline { border-color: var(--tk-color-error); }
+.tk-field--outlined.tk-field--error:hover .tk-field__outline { border-color: var(--tk-color-on-error-container); }
+
+/* filled */
+.tk-field--filled .tk-field__container { background: var(--tk-color-surface-container-highest); border-radius: var(--tk-radius-xs) var(--tk-radius-xs) 0 0; }
+.tk-field--filled .tk-field__input { padding-top: 16px; } .tk-field--filled.tk-field--sm .tk-field__input { padding-top: 0; }
+.tk-field--filled .tk-field__label { top: 50%; }
+.tk-field--filled.tk-field--float .tk-field__label { top: 8px; transform: translateY(0) scale(0.75); }
+.tk-field--filled:not(.tk-field--has-label) .tk-field__input { padding-top: 0; }
+.tk-field__indicator { position: absolute; inset: auto 0 0; height: 1px; background: var(--tk-color-on-surface-variant); transition: height var(--tk-duration-short2) var(--tk-easing-standard), background-color var(--tk-duration-short2) var(--tk-easing-standard); }
+.tk-field--filled:hover .tk-field__container { background: color-mix(in srgb, var(--tk-color-on-surface) 4%, var(--tk-color-surface-container-highest)); }
+.tk-field--filled.tk-field--focused .tk-field__indicator { height: 2px; background: var(--tk-color-primary); }
+.tk-field--filled.tk-field--error .tk-field__indicator { background: var(--tk-color-error); }
+
+.tk-field__adorn { display: inline-flex; align-items: center; flex: none; color: var(--tk-color-on-surface-variant); gap: 4px; }
+.tk-field--error .tk-field__adorn--end { color: var(--tk-color-error); }
+.tk-field__action { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; padding: 0; border: 0; border-radius: 50%; background: none; color: inherit; cursor: pointer; }
+.tk-field__action:hover { background: color-mix(in srgb, var(--tk-color-on-surface) 8%, transparent); }
+.tk-field__action:focus-visible { outline: 2px solid var(--tk-color-primary); }
+.tk-field__footer { display: flex; justify-content: space-between; gap: 16px; padding: 4px 16px 0; font: var(--tk-type-body-small); color: var(--tk-color-on-surface-variant); }
+.tk-field--error .tk-field__footer .tk-field__helper { color: var(--tk-color-error); }
+.tk-field__counter { margin-inline-start: auto; flex: none; }
+.tk-field--disabled { opacity: 0.38; pointer-events: none; }
+
+/* multiline (textarea, tags) */
+.tk-field--multiline .tk-field__container { align-items: flex-start; padding-block: 0; }
+.tk-field--multiline .tk-field__control { align-items: flex-start; }
+.tk-field--multiline .tk-field__label { top: 28px; }
+.tk-field--multiline.tk-field--float .tk-field__label { top: 0; }
+.tk-field--multiline.tk-field--filled.tk-field--float .tk-field__label { top: 8px; }
+.tk-field__textarea { display: block; width: 100%; padding: 17px 0; resize: vertical; line-height: 1.5rem; height: auto; }
+.tk-field--filled .tk-field__textarea { padding-top: 26px; padding-bottom: 8px; }
+.tk-field__textarea--auto { resize: none; overflow: hidden; }
+.tk-field__tags { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; width: 100%; padding: 12px 0; }
+.tk-field--filled .tk-field__tags { padding-top: 22px; padding-bottom: 8px; }
+.tk-field__tags .tk-field__input { flex: 1 1 80px; width: auto; min-width: 80px; height: 32px; }

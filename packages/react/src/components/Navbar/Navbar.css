@@ -1,0 +1,23 @@
+.tk-navbar { z-index: var(--tk-z-sticky, 100); width: 100%; background: var(--tk-color-surface); color: var(--tk-color-on-surface); transition: background-color var(--tk-duration-medium2) var(--tk-easing-standard), box-shadow var(--tk-duration-medium2) var(--tk-easing-standard); }
+.tk-navbar--sticky { position: sticky; top: 0; } .tk-navbar--fixed { position: fixed; top: 0; left: 0; right: 0; }
+.tk-navbar--primary { background: var(--tk-color-primary); color: var(--tk-color-on-primary); }
+.tk-navbar--transparent { background: transparent; }
+.tk-navbar--raised { box-shadow: 0 1px 0 var(--tk-color-outline-variant); }
+.tk-navbar--scrolled:not(.tk-navbar--primary):not(.tk-navbar--transparent) { background: var(--tk-color-surface-container); box-shadow: var(--tk-elevation-2); }
+.tk-navbar__inner { display: flex; align-items: center; gap: 8px; min-height: 64px; padding: 0 16px; }
+.tk-navbar__menu { display: none; align-items: center; justify-content: center; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; background: none; color: inherit; cursor: pointer; margin-inline-start: -8px; }
+.tk-navbar__menu:hover { background: color-mix(in srgb, currentColor 8%, transparent); } .tk-navbar__menu:focus-visible { outline: 3px solid var(--tk-color-secondary); }
+@media (max-width: 839px) { .tk-navbar__menu { display: inline-flex; } .tk-navbar__links { display: none !important; } }
+.tk-navbar__brand { display: inline-flex; align-items: center; gap: 8px; font: var(--tk-type-title-large); margin-inline-end: 16px; }
+.tk-navbar__title { font: var(--tk-type-title-large); }
+.tk-navbar__links { display: flex; align-items: center; gap: 4px; }
+.tk-navbar__link { position: relative; display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px; border-radius: var(--tk-radius-full); color: inherit; font: var(--tk-type-label-large); letter-spacing: var(--tk-tracking-label-large); text-decoration: none; opacity: 0.85; }
+.tk-navbar__link::before { content: ''; position: absolute; inset: 0; border-radius: inherit; background: currentColor; opacity: 0; transition: opacity var(--tk-duration-short2) var(--tk-easing-standard); }
+.tk-navbar__link:hover { opacity: 1; } .tk-navbar__link:hover::before { opacity: 0.08; }
+.tk-navbar__link:focus-visible { outline: 3px solid var(--tk-color-secondary); outline-offset: 1px; }
+.tk-navbar__link--active { opacity: 1; background: var(--tk-color-secondary-container); color: var(--tk-color-on-secondary-container); }
+.tk-navbar--primary .tk-navbar__link--active { background: color-mix(in srgb, var(--tk-color-on-primary) 18%, transparent); color: inherit; }
+.tk-navbar__link--disabled { opacity: 0.38; pointer-events: none; }
+.tk-navbar__link svg { width: 20px; height: 20px; }
+.tk-navbar__spacer { flex: 1; }
+.tk-navbar__actions { display: flex; align-items: center; gap: 4px; }

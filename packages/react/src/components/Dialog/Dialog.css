@@ -1,0 +1,9 @@
+.tk-dialog { padding: 24px 0 0; }
+.tk-dialog__header { padding: 0 24px; display: flex; flex-direction: column; gap: 16px; }
+.tk-dialog--icon .tk-dialog__header { align-items: center; text-align: center; }
+.tk-dialog__icon { display: inline-flex; color: var(--tk-color-secondary); } .tk-dialog__icon > svg { width: 24px; height: 24px; }
+.tk-dialog__title { margin: 0; font: var(--tk-type-headline-small); color: var(--tk-color-on-surface); }
+.tk-dialog__desc { margin: 0; font: var(--tk-type-body-medium); color: var(--tk-color-on-surface-variant); }
+.tk-dialog__header + .tk-dialog__body { margin-top: 16px; }
+.tk-dialog__body { padding: 0 24px; overflow-y: auto; font: var(--tk-type-body-medium); color: var(--tk-color-on-surface-variant); min-height: 0; }
+.tk-dialog__actions { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 8px; padding: 24px; }

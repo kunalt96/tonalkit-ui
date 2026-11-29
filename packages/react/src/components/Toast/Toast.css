@@ -1,0 +1,17 @@
+.tk-toaster { position: fixed; z-index: var(--tk-z-toast, 500); display: flex; flex-direction: column; gap: 8px; padding: 16px; pointer-events: none; max-width: 100vw; }
+.tk-toaster--bottom-center { bottom: 0; left: 50%; transform: translateX(-50%); align-items: center; }
+.tk-toaster--bottom-start { bottom: 0; left: 0; align-items: flex-start; } .tk-toaster--bottom-end { bottom: 0; right: 0; align-items: flex-end; }
+.tk-toaster--top-center { top: 0; left: 50%; transform: translateX(-50%); align-items: center; }
+.tk-toaster--top-start { top: 0; left: 0; align-items: flex-start; } .tk-toaster--top-end { top: 0; right: 0; align-items: flex-end; }
+.tk-toast { pointer-events: auto; display: flex; align-items: center; gap: 12px; min-width: 288px; max-width: min(560px, calc(100vw - 32px)); padding: 12px 8px 12px 16px; border-radius: var(--tk-radius-xs); background: var(--tk-color-inverse-surface); color: var(--tk-color-inverse-on-surface); box-shadow: var(--tk-elevation-3); font: var(--tk-type-body-medium); animation: tk-toast-in var(--tk-duration-medium2) var(--tk-easing-emphasized-decelerate); transition: opacity var(--tk-duration-short4) var(--tk-easing-standard), transform var(--tk-duration-short4) var(--tk-easing-standard); }
+.tk-toast--closing { opacity: 0; transform: scale(0.95); }
+@keyframes tk-toast-in { from { opacity: 0; transform: translateY(16px) scale(0.96); } to { opacity: 1; transform: none; } }
+.tk-toast__icon { display: inline-flex; flex: none; }
+.tk-toast--info .tk-toast__icon { color: var(--tk-color-inverse-primary); }
+.tk-toast--success .tk-toast__icon { color: #81c995; } .tk-toast--warning .tk-toast__icon { color: #fdd663; } .tk-toast--error .tk-toast__icon { color: #f28b82; }
+.tk-toast__body { flex: 1; min-width: 0; } .tk-toast__title { font: var(--tk-type-title-small); }
+.tk-toast__action { flex: none; padding: 8px 12px; border: 0; border-radius: var(--tk-radius-full); background: none; color: var(--tk-color-inverse-primary); font: var(--tk-type-label-large); cursor: pointer; }
+.tk-toast__action:hover { background: color-mix(in srgb, var(--tk-color-inverse-primary) 12%, transparent); }
+.tk-toast__close { display: inline-flex; flex: none; align-items: center; justify-content: center; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 50%; background: none; color: inherit; cursor: pointer; }
+.tk-toast__close:hover { background: color-mix(in srgb, currentColor 12%, transparent); }
+.tk-toast__action:focus-visible, .tk-toast__close:focus-visible { outline: 2px solid var(--tk-color-inverse-primary); }

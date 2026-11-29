@@ -1,0 +1,41 @@
+.tk-btn { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 8px; flex: none; min-height: 40px; padding: 0 24px; margin: 0; border: 0; border-radius: var(--tk-radius-full); font: var(--tk-type-label-large); letter-spacing: var(--tk-tracking-label-large); text-decoration: none; white-space: nowrap; cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent; vertical-align: middle; background: var(--tk-c); color: var(--tk-on-c); transition: box-shadow var(--tk-duration-short3) var(--tk-easing-standard), background-color var(--tk-duration-short3) var(--tk-easing-standard), border-radius var(--tk-duration-short3) var(--tk-easing-standard); }
+.tk-btn::before { content: ''; position: absolute; inset: 0; border-radius: inherit; background: currentColor; opacity: 0; pointer-events: none; transition: opacity var(--tk-duration-short2) var(--tk-easing-standard); }
+.tk-btn:hover::before { opacity: 0.08; }
+.tk-btn:focus-visible { outline: 3px solid var(--tk-color-secondary); outline-offset: 2px; }
+.tk-btn:focus-visible::before { opacity: 0.1; }
+.tk-btn:active::before { opacity: 0.1; }
+.tk-btn:hover.tk-btn--filled, .tk-btn:hover.tk-btn--tonal { box-shadow: var(--tk-elevation-1); }
+.tk-btn:hover.tk-btn--elevated { box-shadow: var(--tk-elevation-2); }
+.tk-btn:active { box-shadow: none; }
+
+.tk-btn--sm { min-height: 32px; padding: 0 16px; gap: 6px; }
+.tk-btn--lg { min-height: 56px; padding: 0 32px; gap: 10px; font: var(--tk-type-title-medium); }
+.tk-btn--has-start { padding-inline-start: 16px; } .tk-btn--has-end { padding-inline-end: 16px; }
+.tk-btn--sm.tk-btn--has-start { padding-inline-start: 12px; } .tk-btn--sm.tk-btn--has-end { padding-inline-end: 12px; }
+.tk-btn--lg.tk-btn--has-start { padding-inline-start: 24px; } .tk-btn--lg.tk-btn--has-end { padding-inline-end: 24px; }
+.tk-btn--square { border-radius: var(--tk-radius-md); }
+.tk-btn--full { display: flex; width: 100%; }
+
+.tk-btn--tonal { background: var(--tk-cc); color: var(--tk-on-cc); }
+.tk-btn--tonal.tk-c-primary { background: var(--tk-color-secondary-container); color: var(--tk-color-on-secondary-container); }
+.tk-btn--elevated { background: var(--tk-color-surface-container-low); color: var(--tk-c); box-shadow: var(--tk-elevation-1); }
+.tk-btn--outlined { background: transparent; color: var(--tk-c); box-shadow: inset 0 0 0 1px var(--tk-color-outline); }
+.tk-btn--outlined:hover { box-shadow: inset 0 0 0 1px var(--tk-color-outline); }
+.tk-btn--outlined.tk-c-error, .tk-btn--outlined.tk-c-error:hover { box-shadow: inset 0 0 0 1px var(--tk-color-error); }
+.tk-btn--text { background: transparent; color: var(--tk-c); padding: 0 12px; }
+.tk-btn--text.tk-btn--has-start { padding-inline-start: 12px; }
+.tk-btn--text.tk-btn--has-end { padding-inline-end: 12px; }
+.tk-btn--selected.tk-btn--outlined { background: var(--tk-color-inverse-surface); color: var(--tk-color-inverse-on-surface); box-shadow: none; }
+.tk-btn--selected.tk-btn--filled { background: var(--tk-cc); color: var(--tk-on-cc); }
+.tk-btn--selected.tk-btn--tonal { background: var(--tk-c); color: var(--tk-on-c); }
+
+.tk-btn--icon { width: 40px; padding: 0; } .tk-btn--icon.tk-btn--sm { width: 32px; } .tk-btn--icon.tk-btn--lg { width: 56px; padding: 0; }
+.tk-btn--icon.tk-btn--text { padding: 0; }
+.tk-btn__icon { display: inline-flex; font-size: 0; } .tk-btn__icon > svg { width: 18px; height: 18px; } .tk-btn--icon .tk-btn__icon > svg { width: 24px; height: 24px; } .tk-btn--lg .tk-btn__icon > svg { width: 24px; height: 24px; }
+.tk-btn__spinner { color: inherit; }
+.tk-btn__badge { position: absolute; top: 0; right: 0; transform: translate(35%, -35%); }
+.tk-btn--loading { cursor: progress; }
+.tk-btn:disabled, .tk-btn[aria-disabled='true'] { cursor: not-allowed; box-shadow: none; }
+.tk-btn:disabled:not(.tk-btn--loading), .tk-btn[aria-disabled='true']:not(.tk-btn--loading) { color: color-mix(in srgb, var(--tk-color-on-surface) 38%, transparent); pointer-events: none; }
+.tk-btn:disabled.tk-btn--filled:not(.tk-btn--loading), .tk-btn:disabled.tk-btn--tonal:not(.tk-btn--loading), .tk-btn:disabled.tk-btn--elevated:not(.tk-btn--loading) { background: color-mix(in srgb, var(--tk-color-on-surface) 12%, transparent); }
+.tk-btn:disabled.tk-btn--outlined:not(.tk-btn--loading) { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tk-color-on-surface) 12%, transparent); }

@@ -1,0 +1,20 @@
+.tk-chip { position: relative; display: inline-flex; align-items: center; height: 32px; border-radius: var(--tk-radius-sm); box-shadow: inset 0 0 0 1px var(--tk-color-outline-variant); background: transparent; color: var(--tk-color-on-surface-variant); font: var(--tk-type-label-large); letter-spacing: var(--tk-tracking-label-large); vertical-align: middle; max-width: 100%; transition: background-color var(--tk-duration-short3) var(--tk-easing-standard), box-shadow var(--tk-duration-short3) var(--tk-easing-standard); }
+.tk-chip--sm { height: 24px; font: var(--tk-type-label-medium); }
+.tk-chip--elevated { background: var(--tk-color-surface-container-low); box-shadow: var(--tk-elevation-1); }
+.tk-chip--selected { background: var(--tk-color-secondary-container); color: var(--tk-color-on-secondary-container); box-shadow: none; }
+.tk-chip__main { position: relative; display: inline-flex; align-items: center; gap: 8px; min-width: 0; height: 100%; padding: 0 16px; margin: 0; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; border-radius: inherit; }
+button.tk-chip__main { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.tk-chip--has-leading .tk-chip__main { padding-inline-start: 8px; }
+.tk-chip--deletable .tk-chip__main { padding-inline-end: 8px; }
+.tk-chip--sm .tk-chip__main { padding: 0 10px; }
+.tk-chip__label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tk-chip__icon, .tk-chip__avatar { display: inline-flex; flex: none; color: var(--tk-color-primary); }
+.tk-chip__icon > svg { width: 18px; height: 18px; }
+.tk-chip__avatar { margin-inline-start: -4px; }
+.tk-chip__avatar .tk-avatar { width: 24px; height: 24px; font-size: 0.6875rem; }
+.tk-chip__delete { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; margin-inline-end: 6px; padding: 0; border: 0; border-radius: 50%; background: none; color: inherit; cursor: pointer; }
+.tk-chip__main::before, .tk-chip__delete::before { content: ''; position: absolute; inset: 0; border-radius: inherit; background: currentColor; opacity: 0; pointer-events: none; transition: opacity var(--tk-duration-short2) var(--tk-easing-standard); }
+button.tk-chip__main:hover::before, .tk-chip__delete:hover::before { opacity: 0.08; }
+button.tk-chip__main:active::before, .tk-chip__delete:active::before { opacity: 0.1; }
+.tk-chip__main:focus-visible, .tk-chip__delete:focus-visible { outline: 3px solid var(--tk-color-secondary); outline-offset: 1px; }
+.tk-chip--disabled { opacity: 0.38; pointer-events: none; }

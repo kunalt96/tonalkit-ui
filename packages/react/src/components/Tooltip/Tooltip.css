@@ -1,0 +1,5 @@
+.tk-tooltip-anchor { display: inline-flex; max-width: 100%; }
+.tk-tooltip { z-index: var(--tk-z-tooltip, 600); max-width: 240px; padding: 4px 8px; border-radius: var(--tk-radius-xs); background: var(--tk-color-inverse-surface); color: var(--tk-color-inverse-on-surface); font: var(--tk-type-body-small); letter-spacing: var(--tk-tracking-body-small); animation: tk-fade-in var(--tk-duration-short3) var(--tk-easing-standard); pointer-events: none; overflow-wrap: anywhere; }
+.tk-tooltip--rich { max-width: 312px; padding: 12px 16px; border-radius: var(--tk-radius-md); background: var(--tk-color-surface-container); color: var(--tk-color-on-surface-variant); box-shadow: var(--tk-elevation-2); font: var(--tk-type-body-medium); pointer-events: auto; }
+.tk-tooltip__title { margin-bottom: 4px; font: var(--tk-type-title-small); color: var(--tk-color-on-surface); }
+.tk-tooltip__actions { display: flex; gap: 8px; margin-top: 12px; }

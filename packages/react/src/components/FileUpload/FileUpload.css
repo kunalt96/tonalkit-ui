@@ -1,0 +1,22 @@
+.tk-upload { display: flex; flex-direction: column; gap: 8px; width: 100%; }
+.tk-upload__zone { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 24px 16px; text-align: center; border-radius: var(--tk-radius-md); border: 2px dashed var(--tk-color-outline); background: var(--tk-color-surface-container-lowest); cursor: pointer; transition: background-color var(--tk-duration-short3) var(--tk-easing-standard), border-color var(--tk-duration-short3) var(--tk-easing-standard); }
+.tk-upload__zone:hover { background: var(--tk-color-surface-container-low); }
+.tk-upload__zone:focus-visible { outline: 3px solid var(--tk-color-secondary); outline-offset: 2px; }
+.tk-upload__zone--drag { border-color: var(--tk-color-primary); background: var(--tk-color-primary-container); }
+.tk-upload--error .tk-upload__zone { border-color: var(--tk-color-error); }
+.tk-upload__icon { color: var(--tk-color-primary); }
+.tk-upload__title { font: var(--tk-type-body-large); }
+.tk-upload__link { color: var(--tk-color-primary); font-weight: 500; }
+.tk-upload__hint, .tk-upload__helper { font: var(--tk-type-body-small); color: var(--tk-color-on-surface-variant); }
+.tk-upload--error .tk-upload__helper { color: var(--tk-color-error); }
+.tk-upload__button-row { display: flex; align-items: center; gap: 12px; }
+.tk-upload__errors { margin: 0; padding: 0; list-style: none; font: var(--tk-type-body-small); color: var(--tk-color-error); }
+.tk-upload__list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 4px; }
+.tk-upload__item { display: flex; align-items: center; gap: 12px; padding: 8px 8px 8px 12px; border-radius: var(--tk-radius-sm); background: var(--tk-color-surface-container); }
+.tk-upload__file-icon { color: var(--tk-color-on-surface-variant); }
+.tk-upload__name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: var(--tk-type-body-medium); }
+.tk-upload__size { flex: none; font: var(--tk-type-body-small); color: var(--tk-color-on-surface-variant); }
+.tk-upload__remove { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--tk-color-on-surface-variant); cursor: pointer; }
+.tk-upload__remove:hover { background: color-mix(in srgb, var(--tk-color-on-surface) 8%, transparent); }
+.tk-upload__remove:focus-visible { outline: 2px solid var(--tk-color-primary); }
+.tk-upload--disabled { opacity: 0.38; pointer-events: none; }

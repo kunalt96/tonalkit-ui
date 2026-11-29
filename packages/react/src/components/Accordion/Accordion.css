@@ -1,0 +1,20 @@
+.tk-accordion { display: flex; flex-direction: column; width: 100%; }
+.tk-accordion__item { position: relative; background: var(--tk-color-surface); }
+.tk-accordion--outlined { border: 1px solid var(--tk-color-outline-variant); border-radius: var(--tk-radius-md); overflow: hidden; }
+.tk-accordion--outlined .tk-accordion__item + .tk-accordion__item { border-top: 1px solid var(--tk-color-outline-variant); }
+.tk-accordion--filled { gap: 2px; } .tk-accordion--filled .tk-accordion__item { background: var(--tk-color-surface-container-highest); }
+.tk-accordion--filled .tk-accordion__item:first-child { border-radius: var(--tk-radius-md) var(--tk-radius-md) 0 0; } .tk-accordion--filled .tk-accordion__item:last-child { border-radius: 0 0 var(--tk-radius-md) var(--tk-radius-md); }
+.tk-accordion--elevated { gap: 8px; } .tk-accordion--elevated .tk-accordion__item { background: var(--tk-color-surface-container-low); border-radius: var(--tk-radius-md); box-shadow: var(--tk-elevation-1); overflow: hidden; }
+.tk-accordion--flush .tk-accordion__item + .tk-accordion__item { border-top: 1px solid var(--tk-color-outline-variant); } .tk-accordion--flush .tk-accordion__item { background: transparent; }
+.tk-accordion__heading { margin: 0; font: inherit; }
+.tk-accordion__trigger { position: relative; display: flex; align-items: center; gap: 16px; width: 100%; min-height: 56px; padding: 12px 16px; border: 0; background: none; color: var(--tk-color-on-surface); text-align: start; font: var(--tk-type-title-medium); letter-spacing: var(--tk-tracking-title-medium); cursor: pointer; }
+.tk-accordion__trigger::before { content: ''; position: absolute; inset: 0; background: currentColor; opacity: 0; pointer-events: none; transition: opacity var(--tk-duration-short2) var(--tk-easing-standard); }
+.tk-accordion__trigger:hover::before { opacity: 0.08; } .tk-accordion__trigger:active::before { opacity: 0.1; }
+.tk-accordion__trigger:focus-visible { outline: 3px solid var(--tk-color-secondary); outline-offset: -3px; }
+.tk-accordion__icon { display: inline-flex; color: var(--tk-color-on-surface-variant); }
+.tk-accordion__titles { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+.tk-accordion__subtitle { font: var(--tk-type-body-small); color: var(--tk-color-on-surface-variant); }
+.tk-accordion__chevron { color: var(--tk-color-on-surface-variant); transition: transform var(--tk-duration-medium2) var(--tk-easing-emphasized); }
+.tk-accordion__item--open > .tk-accordion__heading .tk-accordion__chevron { transform: rotate(180deg); }
+.tk-accordion__content { padding: 0 16px 16px; font: var(--tk-type-body-medium); color: var(--tk-color-on-surface-variant); }
+.tk-accordion__item--disabled .tk-accordion__trigger { opacity: 0.38; cursor: not-allowed; }

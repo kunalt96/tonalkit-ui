@@ -1,0 +1,19 @@
+.tk-check { display: inline-flex; align-items: flex-start; gap: 4px; cursor: pointer; font: var(--tk-type-body-large); color: var(--tk-color-on-surface); -webkit-tap-highlight-color: transparent; }
+.tk-check--reverse { flex-direction: row-reverse; }
+.tk-check--disabled { cursor: not-allowed; opacity: 0.38; }
+.tk-check__control { position: relative; display: inline-flex; flex: none; align-items: center; justify-content: center; width: 40px; height: 40px; margin: -8px 0; --_on: var(--tk-c, var(--tk-color-primary)); }
+.tk-check__input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: inherit; z-index: 1; }
+.tk-check__control::before { content: ''; position: absolute; inset: 0; border-radius: 50%; background: var(--_on); opacity: 0; transition: opacity var(--tk-duration-short2) var(--tk-easing-standard); }
+.tk-check:hover .tk-check__control::before { opacity: 0.08; }
+.tk-check__input:focus-visible ~ .tk-check__box { outline: 3px solid var(--tk-color-secondary); outline-offset: 3px; }
+.tk-check__input:active ~ .tk-check__box { transform: scale(0.92); }
+.tk-check__box { position: relative; display: inline-flex; width: 18px; height: 18px; border-radius: 2px; box-shadow: inset 0 0 0 2px var(--tk-color-on-surface-variant); transition: background-color var(--tk-duration-short3) var(--tk-easing-standard), box-shadow var(--tk-duration-short3) var(--tk-easing-standard), transform var(--tk-duration-short2) var(--tk-easing-standard); }
+.tk-check.tk-c-error .tk-check__box { box-shadow: inset 0 0 0 2px var(--tk-color-error); }
+.tk-check__input:checked ~ .tk-check__box, .tk-check__input:indeterminate ~ .tk-check__box { background: var(--_on); box-shadow: none; }
+.tk-check__mark { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: var(--tk-on-c, var(--tk-color-on-primary)); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.tk-check__tick, .tk-check__dash { stroke-dasharray: 24; stroke-dashoffset: 24; transition: stroke-dashoffset var(--tk-duration-short4) var(--tk-easing-standard); }
+.tk-check__input:checked ~ .tk-check__box .tk-check__tick { stroke-dashoffset: 0; }
+.tk-check__input:indeterminate ~ .tk-check__box .tk-check__dash { stroke-dashoffset: 0; }
+.tk-check__input:indeterminate ~ .tk-check__box .tk-check__tick { stroke-dashoffset: 24; }
+.tk-check__text { display: inline-flex; flex-direction: column; padding-top: 6px; }
+.tk-check__desc { font: var(--tk-type-body-small); color: var(--tk-color-on-surface-variant); }

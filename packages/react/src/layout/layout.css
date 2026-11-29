@@ -1,0 +1,16 @@
+.tk-container { width: 100%; margin-inline: auto; padding-inline: 16px; }
+@media (min-width: 600px) { .tk-container { padding-inline: 24px; } }
+@media (min-width: 1200px) { .tk-container { padding-inline: 32px; } }
+.tk-container--disable-gutters { padding-inline: 0; }
+.tk-container--sm { max-width: 600px; }
+.tk-container--md { max-width: 840px; }
+.tk-container--lg { max-width: 1200px; }
+.tk-container--xl { max-width: 1600px; }
+.tk-container--fluid { max-width: none; }
+
+.tk-grid { display: grid; grid-template-columns: repeat(var(--tk-grid-cols, 12), minmax(0, 1fr)); gap: var(--tk-grid-row-gap, 16px) var(--tk-grid-col-gap, 16px); }
+
+.tk-stack { display: flex; }
+.tk-stack--row { flex-direction: row; }
+.tk-stack--column { flex-direction: column; }
+.tk-stack--wrap { flex-wrap: wrap; }

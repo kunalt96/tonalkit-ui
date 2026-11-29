@@ -1,0 +1,18 @@
+.tk-tablist { position: relative; display: flex; overflow-x: auto; scrollbar-width: none; box-shadow: inset 0 -1px 0 var(--tk-color-surface-variant); }
+.tk-tablist::-webkit-scrollbar { display: none; }
+.tk-tablist--full .tk-tab { flex: 1; }
+.tk-tab { position: relative; display: inline-flex; align-items: center; justify-content: center; flex: none; min-height: 48px; padding: 0 16px; margin: 0; border: 0; background: none; color: var(--tk-color-on-surface-variant); font: var(--tk-type-title-small); letter-spacing: var(--tk-tracking-title-small); cursor: pointer; white-space: nowrap; -webkit-tap-highlight-color: transparent; transition: color var(--tk-duration-short3) var(--tk-easing-standard); }
+.tk-tab::before { content: ''; position: absolute; inset: 0; background: var(--tk-color-on-surface); opacity: 0; pointer-events: none; transition: opacity var(--tk-duration-short2) var(--tk-easing-standard); }
+.tk-tab:hover::before { opacity: 0.08; } .tk-tab:active::before { opacity: 0.1; }
+.tk-tab--selected { color: var(--tk-color-primary); }
+.tk-tab:focus-visible { outline: 3px solid var(--tk-color-secondary); outline-offset: -3px; }
+.tk-tab:disabled { opacity: 0.38; cursor: not-allowed; pointer-events: none; }
+.tk-tab__content { position: relative; display: inline-flex; align-items: center; gap: 8px; min-height: 48px; }
+.tk-tab__icon { display: inline-flex; } .tk-tab__icon > svg { width: 24px; height: 24px; }
+.tk-tab__badge { margin-inline-start: 2px; }
+.tk-tablist__indicator { position: absolute; left: 0; bottom: 0; height: 3px; background: var(--tk-color-primary); border-radius: 3px 3px 0 0; transition: transform var(--tk-duration-medium2) var(--tk-easing-emphasized), width var(--tk-duration-medium2) var(--tk-easing-emphasized); pointer-events: none; }
+.tk-tablist--secondary .tk-tablist__indicator { height: 2px; border-radius: 0; }
+.tk-tablist--secondary .tk-tab { font: var(--tk-type-title-small); }
+.tk-tablist--secondary .tk-tab--selected { color: var(--tk-color-on-surface); }
+.tk-tabpanel { padding: 16px 0; outline: none; } .tk-tabpanel:focus-visible { outline: 2px solid var(--tk-color-secondary); outline-offset: 2px; }
+.tk-tabpanel[hidden] { display: none; }

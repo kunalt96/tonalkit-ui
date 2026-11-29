@@ -1,0 +1,12 @@
+.tk-pagination__list { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.tk-pagination { --_s: 40px; } .tk-pagination--sm { --_s: 32px; } .tk-pagination--lg { --_s: 48px; }
+.tk-pagination__item { position: relative; display: inline-flex; align-items: center; justify-content: center; min-width: var(--_s); height: var(--_s); padding: 0 8px; margin: 0; border: 0; border-radius: var(--tk-radius-full); background: transparent; color: var(--tk-color-on-surface); font: var(--tk-type-label-large); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.tk-pagination--square .tk-pagination__item { border-radius: var(--tk-radius-sm); }
+.tk-pagination--outlined .tk-pagination__item { box-shadow: inset 0 0 0 1px var(--tk-color-outline-variant); }
+.tk-pagination--tonal .tk-pagination__item:not(.tk-pagination__item--selected) { background: var(--tk-color-surface-container-high); }
+.tk-pagination__item::before { content: ''; position: absolute; inset: 0; border-radius: inherit; background: currentColor; opacity: 0; pointer-events: none; transition: opacity var(--tk-duration-short2) var(--tk-easing-standard); }
+.tk-pagination__item:hover:not(:disabled)::before { opacity: 0.08; } .tk-pagination__item:active:not(:disabled)::before { opacity: 0.1; }
+.tk-pagination__item:focus-visible { outline: 3px solid var(--tk-color-secondary); outline-offset: 2px; }
+.tk-pagination__item--selected { background: var(--tk-color-primary); color: var(--tk-color-on-primary); box-shadow: none; }
+.tk-pagination__item:disabled { opacity: 0.38; cursor: not-allowed; }
+.tk-pagination__ellipsis { display: inline-flex; align-items: center; justify-content: center; min-width: var(--_s); height: var(--_s); color: var(--tk-color-on-surface-variant); }

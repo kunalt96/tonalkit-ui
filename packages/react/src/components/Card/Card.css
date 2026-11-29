@@ -1,0 +1,20 @@
+.tk-card { position: relative; display: flex; flex-direction: column; min-width: 0; border-radius: var(--tk-radius-md); background: var(--tk-color-surface-container-low); color: var(--tk-color-on-surface); box-shadow: var(--tk-elevation-1); text-decoration: none; overflow: hidden; transition: box-shadow var(--tk-duration-short3) var(--tk-easing-standard); }
+.tk-card--filled { background: var(--tk-color-surface-container-highest); box-shadow: none; }
+.tk-card--outlined { background: var(--tk-color-surface); box-shadow: inset 0 0 0 1px var(--tk-color-outline-variant); }
+.tk-card--horizontal { flex-direction: row; }
+.tk-card--interactive { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.tk-card--interactive::after { content: ''; position: absolute; inset: 0; background: var(--tk-color-on-surface); opacity: 0; pointer-events: none; transition: opacity var(--tk-duration-short2) var(--tk-easing-standard); }
+.tk-card--interactive:hover::after { opacity: 0.08; } .tk-card--interactive:active::after { opacity: 0.1; }
+.tk-card--interactive.tk-card--elevated:hover { box-shadow: var(--tk-elevation-2); }
+.tk-card--interactive:focus-visible { outline: 3px solid var(--tk-color-secondary); outline-offset: 2px; }
+.tk-card__header { display: flex; align-items: center; gap: 12px; padding: 16px 16px 8px; }
+.tk-card__avatar { flex: none; } .tk-card__heading { flex: 1; min-width: 0; }
+.tk-card__title { font: var(--tk-type-title-medium); } .tk-card__subtitle { font: var(--tk-type-body-medium); color: var(--tk-color-on-surface-variant); }
+.tk-card__action { flex: none; }
+.tk-card__media { position: relative; width: 100%; overflow: hidden; background: var(--tk-color-surface-container-highest); }
+.tk-card__media img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.tk-card--horizontal > .tk-card__media { width: 40%; height: auto !important; flex: none; }
+.tk-card__content { padding: 16px; font: var(--tk-type-body-medium); color: var(--tk-color-on-surface-variant); }
+.tk-card__header + .tk-card__content { padding-top: 8px; }
+.tk-card__actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; padding: 8px 16px 16px; }
+.tk-card__actions--end { justify-content: flex-end; } .tk-card__actions--between { justify-content: space-between; }
