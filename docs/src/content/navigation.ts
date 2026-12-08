@@ -339,4 +339,156 @@ export const navigationPages: DocPage[] = [
     ],
     accessibility: ['A `<nav>` landmark with `aria-current="page"` on the active item; expandable items use `aria-expanded`.', 'The temporary drawer is a modal dialog: focus is trapped, Escape closes it and focus returns to the opener.'],
   },
+  {
+    slug: 'tree-view',
+    title: 'TreeView',
+    group: 'Navigation',
+    description: 'Recursive hierarchical tree for nested lists, file explorers and VS Code-style sidebars. Supports custom icons, indent guides, controlled state and keyboard navigation.',
+    imports: ['TreeView'],
+    examples: [
+      { title: 'Basic nested tree', layout: 'block', code: `() => {
+  const [selected, setSelected] = useState('app');
+  const items = [
+    {
+      id: 'src',
+      label: 'src',
+      children: [
+        {
+          id: 'components',
+          label: 'components',
+          children: [
+            { id: 'button', label: 'Button.tsx' },
+            { id: 'tree', label: 'TreeView.tsx' },
+          ],
+        },
+        { id: 'app', label: 'App.tsx' },
+        { id: 'main', label: 'main.tsx' },
+      ],
+    },
+    { id: 'pkg', label: 'package.json' },
+    { id: 'readme', label: 'README.md' },
+  ];
+  return (
+    <div style={{ maxWidth: 320 }}>
+      <TreeView items={items} defaultExpandedIds={['src', 'components']} selectedId={selected} onSelect={(id) => setSelected(id)} />
+    </div>
+  );
+}` },
+      { title: 'VS Code-style explorer sidebar', description: 'Use `variant="compact"`, `showDefaultIcons` and `showLines` inside a Panel for an IDE-style file explorer.', layout: 'block', code: `() => {
+  const [selected, setSelected] = useState('index');
+  const files = [
+    {
+      id: 'packages',
+      label: 'packages',
+      children: [
+        {
+          id: 'react',
+          label: 'react',
+          children: [
+            { id: 'index', label: 'index.ts', badge: 'TS' },
+            { id: 'styles', label: 'styles.css', badge: 'CSS' },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'docs',
+      label: 'docs',
+      children: [
+        { id: 'getting-started', label: 'GettingStarted.tsx' },
+        { id: 'theming', label: 'Theming.tsx' },
+      ],
+    },
+    { id: 'tsconfig', label: 'tsconfig.json', disabled: true },
+  ];
+  return (
+    <Panel title="EXPLORER" style={{ maxWidth: 300 }}>
+      <TreeView
+        variant="compact"
+        showDefaultIcons
+        showLines
+        defaultExpandAll
+        items={files}
+        selectedId={selected}
+        onSelect={(id) => setSelected(id)}
+      />
+    </Panel>
+  );
+}` },
+      { title: 'Custom icons and renderLabel', description: 'Pass `icon` / `expandedIcon` per node, or use `renderLabel` to customise how each row renders.', layout: 'block', code: `() => {
+  const items = [
+    {
+      id: 'workspace',
+      label: 'Workspace',
+      icon: <Icon name="folder" size={18} style={{ color: 'var(--tk-color-primary)' }} />,
+      children: [
+        { id: 'inbox', label: 'Inbox', icon: <Icon name="mail" size={18} />, badge: 4 },
+        { id: 'starred', label: 'Starred', icon: <Icon name="star" size={18} style={{ color: 'var(--tk-color-warning)' }} /> },
+        { id: 'settings', label: 'Settings', icon: <Icon name="settings" size={18} /> },
+      ],
+    },
+  ];
+  return (
+    <div style={{ maxWidth: 320 }}>
+      <TreeView
+        items={items}
+        defaultExpandAll
+        showLines={false}
+        renderLabel={(item, { selected }) => (
+          <span style={{ fontWeight: selected ? 600 : 400 }}>{item.label}</span>
+        )}
+      />
+    </div>
+  );
+}` },
+      { title: 'Controlled expansion', layout: 'block', code: `() => {
+  const [expanded, setExpanded] = useState(['a']);
+  const items = [
+    { id: 'a', label: 'Node A', children: [{ id: 'a1', label: 'Child A1' }, { id: 'a2', label: 'Child A2' }] },
+    { id: 'b', label: 'Node B', children: [{ id: 'b1', label: 'Child B1' }] },
+  ];
+  return (
+    <Stack spacing={2} style={{ maxWidth: 320 }}>
+      <Stack direction="row" spacing={2}>
+        <Button size="sm" variant="tonal" onClick={() => setExpanded(['a', 'b'])}>Expand all</Button>
+        <Button size="sm" variant="outlined" onClick={() => setExpanded([])}>Collapse all</Button>
+      </Stack>
+      <TreeView items={items} expandedIds={expanded} onExpandedChange={(ids) => setExpanded(ids)} />
+    </Stack>
+  );
+}` },
+    ],
+    api: [
+      { name: 'TreeView', description: htmlNote, props: [
+        p('items', 'TreeItem<T>[]', undefined, 'Hierarchical tree data (supports arbitrary nesting).', true),
+        p('selectedId / defaultSelectedId', 'string', undefined, 'Selected node id (controlled / initial).'),
+        p('onSelect', '(id, item, event) => void', undefined, 'Called when a node is selected.'),
+        p('expandedIds / defaultExpandedIds', 'string[]', '[]', 'Expanded node ids (controlled / initial).'),
+        p('onExpandedChange', '(expandedIds, item) => void', undefined, 'Called when a node is expanded or collapsed.'),
+        p('defaultExpandAll', 'boolean', 'false', 'Expand all parent nodes initially when `expandedIds` and `defaultExpandedIds` are omitted.'),
+        p('variant', "'default' | 'compact'", "'default'", 'Standard spacing or compact IDE/sidebar density.'),
+        p('showLines', 'boolean', 'true', 'Show vertical indent guide lines.'),
+        p('showDefaultIcons', 'boolean', 'false', 'Show built-in folder/file icons when an item omits `icon`.'),
+        p('indent', 'number', '16', 'Indentation per nesting level in px.'),
+        p('expandIcon', 'ReactNode', 'chevron-right icon', 'Custom expand/collapse indicator.'),
+        p('renderLabel', '(item, state) => ReactNode', undefined, 'Custom renderer for the label area.'),
+        p('aria-label', 'string', "'Tree view'", 'Accessible name for the tree.'),
+      ] },
+      { name: 'TreeItem<T>', props: [
+        p('id', 'string', undefined, 'Unique node id.', true),
+        p('label', 'ReactNode', undefined, 'Display label.', true),
+        p('icon', 'ReactNode', undefined, 'Custom leading icon.'),
+        p('expandedIcon', 'ReactNode', undefined, 'Custom icon shown when expanded.'),
+        p('badge', 'ReactNode', undefined, 'Trailing badge or metadata.'),
+        p('href', 'string', undefined, 'Renders a link when the node has no children.'),
+        p('disabled', 'boolean', 'false', 'Disable selection and toggling.'),
+        p('children', 'TreeItem<T>[]', undefined, 'Nested child nodes (recursive).'),
+        p('data', 'T', undefined, 'Optional custom payload attached to the node.'),
+      ] },
+    ],
+    accessibility: [
+      'Uses WAI-ARIA `role="tree"`, `role="treeitem"` and `role="group"` with `aria-expanded`, `aria-selected` and `aria-disabled`.',
+      'Full keyboard navigation: `ArrowDown` / `ArrowUp` move between visible nodes, `ArrowRight` expands or enters a group, `ArrowLeft` collapses or moves to the parent, and `Home` / `End` jump to the first/last visible node.',
+    ],
+  },
 ];

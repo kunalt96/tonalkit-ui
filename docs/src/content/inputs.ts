@@ -402,4 +402,86 @@ export const inputPages: DocPage[] = [
     ] }],
     accessibility: ['Implemented as an ARIA `grid`; arrow keys move by day/week, Home/End go to the row ends, PageUp/PageDown change month (Shift = year).', 'Each day has a full-date accessible name; today uses `aria-current="date"`.', 'Disabled dates are exposed with `aria-disabled`.'],
   },
+  {
+    slug: 'rating',
+    title: 'Rating',
+    group: 'Buttons & Inputs',
+    description: 'Interactive or read-only rating control with three built-in icon presets (`star`, `heart`, `thumb`), custom icon support, configurable scale and half-step precision.',
+    imports: ['Rating'],
+    examples: [
+      { title: 'Basic and controlled', code: `() => {
+  const [val, setVal] = useState(3);
+  return (
+    <Stack spacing={2}>
+      <Rating value={val} onChange={setVal} showValue />
+      <Rating defaultValue={4} clearable showValue />
+      <Rating defaultValue={3.5} precision={0.5} readOnly showValue />
+    </Stack>
+  );
+}`, layout: 'block' },
+      { title: 'Built-in icon presets', description: 'Three icons ship out of the box: `star`, `heart` and `thumb`.', layout: 'column', code: `<>
+  <Rating icon="star" defaultValue={4} color="warning" />
+  <Rating icon="heart" defaultValue={3} color="error" />
+  <Rating icon="thumb" defaultValue={4} color="primary" />
+</>` },
+      { title: 'Custom scale and half precision', code: `<>
+  <Rating max={10} defaultValue={7} size="sm" showValue />
+  <Rating max={5} precision={0.5} defaultValue={3.5} size="lg" showValue />
+</>`, layout: 'column' },
+      { title: 'Custom icons and labels', description: 'Pass any `ReactNode` or a render function `(state) => ReactNode`, plus `labels` for step descriptions.', layout: 'column', code: `() => {
+  const [hovered, setHovered] = useState(null);
+  const [val, setVal] = useState(4);
+  const labels = ['Terrible', 'Bad', 'Okay', 'Good', 'Great'];
+  return (
+    <Stack spacing={3}>
+      <Stack direction="row" spacing={3} alignItems="center">
+        <Rating
+          value={val}
+          onChange={setVal}
+          onHoverChange={setHovered}
+          labels={labels}
+          icon={<Icon name="check-circle" size={28} />}
+          color="success"
+        />
+        <span>{labels[(hovered !== null ? hovered : val) - 1] || 'Select'}</span>
+      </Stack>
+      <Rating
+        defaultValue={3}
+        animated={false}
+        icon={({ filled }) => <span style={{ fontSize: 22, filter: filled ? 'none' : 'grayscale(1) opacity(0.4)' }}>🔥</span>}
+      />
+    </Stack>
+  );
+}` },
+      { title: 'Sizes and states', layout: 'column', code: `<>
+  <Rating size="sm" defaultValue={3} />
+  <Rating size="md" defaultValue={3} />
+  <Rating size="lg" defaultValue={3} />
+  <Rating disabled defaultValue={2} />
+</>` },
+    ],
+    api: [{ name: 'Rating', description: 'Extends native `<div>` attributes and forwards `ref`.', props: [
+      p('value / defaultValue', 'number', '0', 'Rating value (controlled / initial).'),
+      p('onChange', '(value: number) => void', undefined, 'Called when the rating changes.'),
+      p('onHoverChange', '(value: number | null) => void', undefined, 'Called when pointer hover preview changes.'),
+      p('max', 'number', '5', 'Maximum scale value.'),
+      p('precision', '1 | 0.5', '1', 'Step precision (whole or half icons).'),
+      p('icon', "'star' | 'heart' | 'thumb' | ReactNode | ((state) => ReactNode)", "'star'", 'Built-in preset, custom icon, or render function.'),
+      p('emptyIcon', 'ReactNode', undefined, 'Custom icon for the unfilled state.'),
+      p('size', "'sm' | 'md' | 'lg' | number", "'md'", '20 / 28 / 36px, or any px number.'),
+      p('color', "'primary' | 'secondary' | 'tertiary' | 'error' | 'success' | 'warning' | 'info'", "'warning'", 'Colour role for filled icons.'),
+      p('animated', 'boolean', 'true', 'Hover and click pop animation (respects `prefers-reduced-motion`).'),
+      p('clearable', 'boolean', 'false', 'Clicking the active value resets to `0`.'),
+      p('readOnly', 'boolean', 'false', 'Display-only mode.'),
+      p('disabled', 'boolean', 'false', 'Disable interaction.'),
+      p('labels', 'string[]', undefined, 'Per-step accessible labels (1-indexed).'),
+      p('showValue', 'boolean', 'false', 'Show numeric value beside the icons.'),
+      p('name', 'string', undefined, 'Hidden input name for form submission.'),
+    ] }],
+    accessibility: [
+      'Interactive mode uses `role="slider"` with `aria-valuemin`, `aria-valuemax`, `aria-valuenow` and `aria-valuetext`.',
+      'Keyboard support: `ArrowRight`/`ArrowUp` increment by `precision`, `ArrowLeft`/`ArrowDown` decrement, `Home`/`End` jump to ends, and `0`/`Backspace`/`Delete` clear when `clearable` is true.',
+      'Read-only mode renders as `role="img"` with an `aria-label` summarising the score.',
+    ],
+  },
 ];

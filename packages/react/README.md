@@ -45,13 +45,13 @@ Tokens (colours, type scale, shape, elevation, motion, z-index, spacing) become 
 
 **Layout:** Container, Grid / Col, Stack, `useBreakpoint`, `useBreakpointUp`, `useMediaQuery`
 
-**Buttons & inputs:** Button, Input, Textarea, InputTags, Checkbox, Radio / RadioGroup, FileUpload, Calendar
+**Buttons & inputs:** Button, Input, Textarea, InputTags, Checkbox, Radio / RadioGroup, Rating, FileUpload, Calendar
 
 **Data display:** Avatar / AvatarGroup, Badge, Chip, Card, Divider, Skeleton, Panel, Accordion, Icon, Collapse
 
 **Feedback:** Alert, Toast (`ToastProvider`, `useToast`), ProgressBar / ProgressCircle, Loader / Spinner
 
-**Navigation:** Tabs, Breadcrumb, Pagination (`usePagination`), Stepper, Navbar, Sidebar
+**Navigation:** Tabs, Breadcrumb, Pagination (`usePagination`), Stepper, Navbar, Sidebar, TreeView
 
 **Surfaces & overlays:** Modal, Dialog, Tooltip, Popover, ContextMenu (double right-click)
 

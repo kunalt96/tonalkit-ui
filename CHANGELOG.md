@@ -15,3 +15,10 @@ Modifying Docs and adding Support for dev mode in packages
 
 - **Docs**: Documentation site with Contributing page.
 - **Packages**: Adding Support for dev mode in packages
+
+## 1.1.0
+
+Adding support for Tree and Rating component
+
+- **Docs**: Added examples for Tree and Rating component.
+- **Packages**: Adding support for Tree and Rating component in @tonalkit/react

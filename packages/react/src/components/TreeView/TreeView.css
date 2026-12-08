@@ -1,0 +1,143 @@
+.tk-treeview {
+  margin: 0;
+  padding: 4px 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  color: var(--tk-color-on-surface-variant);
+  font: var(--tk-type-body-medium);
+}
+
+.tk-treeview__node {
+  list-style: none;
+}
+
+.tk-treeview__row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  min-height: 36px;
+  padding-inline-end: 10px;
+  border: 0;
+  border-radius: var(--tk-radius-sm);
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color var(--tk-duration-short2) var(--tk-easing-standard);
+}
+
+.tk-treeview--compact .tk-treeview__row {
+  min-height: 28px;
+  gap: 4px;
+  font: var(--tk-type-body-small);
+}
+
+.tk-treeview__row::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--tk-color-on-surface);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--tk-duration-short2) var(--tk-easing-standard);
+}
+
+.tk-treeview__row:hover::before {
+  opacity: 0.08;
+}
+
+.tk-treeview__row:active::before {
+  opacity: 0.1;
+}
+
+.tk-treeview__row:focus-visible {
+  outline: 2px solid var(--tk-color-secondary);
+  outline-offset: -2px;
+}
+
+.tk-treeview__row--selected {
+  background: var(--tk-color-secondary-container);
+  color: var(--tk-color-on-secondary-container);
+  font-weight: 500;
+}
+
+.tk-treeview__row--disabled {
+  opacity: 0.38;
+  pointer-events: none;
+}
+
+.tk-treeview__chevron {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 18px;
+  height: 18px;
+  color: var(--tk-color-on-surface-variant);
+  transition: transform var(--tk-duration-short4) var(--tk-easing-emphasized);
+}
+
+.tk-treeview__chevron--empty {
+  visibility: hidden;
+}
+
+.tk-treeview__chevron--open {
+  transform: rotate(90deg);
+}
+
+.tk-treeview__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  color: inherit;
+}
+
+.tk-treeview__icon > svg {
+  width: 18px;
+  height: 18px;
+}
+
+.tk-treeview__label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tk-treeview__badge {
+  flex: none;
+  font: var(--tk-type-label-small);
+  color: var(--tk-color-on-surface-variant);
+}
+
+.tk-treeview__group {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.tk-treeview__group--lines::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 4px;
+  inset-inline-start: var(--tk-tree-guide-offset, 17px);
+  width: 1px;
+  background: var(--tk-color-outline-variant);
+  opacity: 0.65;
+  pointer-events: none;
+}
