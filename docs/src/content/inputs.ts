@@ -20,24 +20,28 @@ export const inputPages: DocPage[] = [
     description: 'Buttons let people take action. Five Material emphasis levels, icons, loading state, toggle mode and an optional badge.',
     imports: ['Button'],
     examples: [
-      { title: 'Variants', description: 'From highest to lowest emphasis: filled, tonal, elevated, outlined, text.', code: `<>
+      {
+        title: 'Variants', description: 'From highest to lowest emphasis: filled, tonal, elevated, outlined, text.', code: `<>
   <Button>Filled</Button>
   <Button variant="tonal">Tonal</Button>
   <Button variant="elevated">Elevated</Button>
   <Button variant="outlined">Outlined</Button>
   <Button variant="text">Text</Button>
 </>` },
-      { title: 'Colors', description: 'Use a colour role for meaning: `error` for destructive actions, `success` for confirmations.', code: `<>
+      {
+        title: 'Colors', description: 'Use a colour role for meaning: `error` for destructive actions, `success` for confirmations.', code: `<>
   {['primary', 'secondary', 'tertiary', 'error', 'success', 'warning', 'info'].map((c) => (
     <Button key={c} color={c}>{c}</Button>
   ))}
 </>` },
-      { title: 'Sizes', code: `<>
+      {
+        title: 'Sizes', code: `<>
   <Button size="sm">Small</Button>
   <Button size="md">Medium</Button>
   <Button size="lg">Large</Button>
 </>` },
-      { title: 'Icons', description: 'Use `startIcon` / `endIcon`, or `iconOnly` for a round icon button (add an `aria-label`).', code: `<>
+      {
+        title: 'Icons', description: 'Use `startIcon` / `endIcon`, or `iconOnly` for a round icon button (add an `aria-label`).', code: `<>
   <Button startIcon={<Icon name="add" />}>Create</Button>
   <Button variant="tonal" endIcon={<Icon name="chevron-right" />}>Continue</Button>
   <Button variant="outlined" startIcon={<Icon name="download" />}>Download</Button>
@@ -45,13 +49,15 @@ export const inputPages: DocPage[] = [
   <Button iconOnly variant="tonal" aria-label="Edit"><Icon name="edit" /></Button>
   <Button iconOnly variant="outlined" aria-label="Delete" color="error"><Icon name="delete" /></Button>
 </>` },
-      { title: 'Badge', description: 'Pass `badge` as a number, text, or `true` for a dot. The badge sits on the button corner.', code: `<>
+      {
+        title: 'Badge', description: 'Pass `badge` as a number, text, or `true` for a dot. The badge sits on the button corner.', code: `<>
   <Button badge={3} startIcon={<Icon name="mail" />}>Inbox</Button>
   <Button variant="tonal" badge="NEW">Features</Button>
   <Button iconOnly variant="outlined" badge aria-label="Notifications"><Icon name="notifications" /></Button>
   <Button iconOnly variant="text" badge={120} aria-label="Messages"><Icon name="mail" /></Button>
 </>` },
-      { title: 'Loading and disabled', code: `() => {
+      {
+        title: 'Loading and disabled', code: `() => {
   const [loading, setLoading] = useState(false);
   return (
     <>
@@ -62,31 +68,36 @@ export const inputPages: DocPage[] = [
     </>
   );
 }` },
-      { title: 'Toggle button', description: 'Setting `selected` turns the button into a toggle (`aria-pressed`).', code: `() => {
+      {
+        title: 'Toggle button', description: 'Setting `selected` turns the button into a toggle (`aria-pressed`).', code: `() => {
   const [on, setOn] = useState(false);
   return <Button variant="outlined" selected={on} onClick={() => setOn(!on)} startIcon={<Icon name="star" />}>{on ? 'Starred' : 'Star'}</Button>;
 }` },
-      { title: 'As a link, shape and full width', code: `<Stack spacing={2} style={{ width: 320 }}>
+      {
+        title: 'As a link, shape and full width', code: `<Stack spacing={2} style={{ width: 320 }}>
   <Button as="a" href="https://react.dev" target="_blank" rel="noreferrer" variant="tonal">I am a link</Button>
   <Button shape="square">Square shape</Button>
   <Button fullWidth variant="outlined">Full width</Button>
-</Stack>`, layout: 'block' },
+</Stack>`, layout: 'block'
+      },
     ],
-    api: [{ name: 'Button', description: 'Extends native `<button>` attributes and forwards `ref`.', props: [
-      p('variant', "'filled' | 'tonal' | 'elevated' | 'outlined' | 'text'", "'filled'", 'Emphasis level.'),
-      p('size', "'sm' | 'md' | 'lg'", "'md'", 'Height 32 / 40 / 56px.'),
-      p('color', "'primary' | 'secondary' | 'tertiary' | 'error' | 'success' | 'warning' | 'info'", "'primary'", 'Colour role.'),
-      p('startIcon / endIcon', 'ReactNode', undefined, 'Icon before / after the label.'),
-      p('iconOnly', 'boolean', 'false', 'Circular button holding only `children` as an icon. Provide `aria-label`.'),
-      p('loading', 'boolean', 'false', 'Shows a spinner, disables interaction, sets `aria-busy`.'),
-      p('selected', 'boolean', undefined, 'Toggle state. When defined, `aria-pressed` is set.'),
-      p('badge', 'number | string | boolean', undefined, 'Corner badge: number/text, or `true` for a dot.'),
-      p('shape', "'round' | 'square'", "'round'", 'Pill or rounded-rectangle shape.'),
-      p('fullWidth', 'boolean', 'false', 'Fill the container width.'),
-      p('as', 'ElementType', "'button'", 'Render another element, e.g. `a` or a router `Link`.'),
-      p('href / target / rel', 'string', undefined, 'Used when rendering as a link.'),
-      p('disabled', 'boolean', 'false', 'Disable the button.'),
-    ] }],
+    api: [{
+      name: 'Button', description: 'Extends native `<button>` attributes and forwards `ref`.', props: [
+        p('variant', "'filled' | 'tonal' | 'elevated' | 'outlined' | 'text'", "'filled'", 'Emphasis level.'),
+        p('size', "'sm' | 'md' | 'lg'", "'md'", 'Height 32 / 40 / 56px.'),
+        p('color', "'primary' | 'secondary' | 'tertiary' | 'error' | 'success' | 'warning' | 'info'", "'primary'", 'Colour role.'),
+        p('startIcon / endIcon', 'ReactNode', undefined, 'Icon before / after the label.'),
+        p('iconOnly', 'boolean', 'false', 'Circular button holding only `children` as an icon. Provide `aria-label`.'),
+        p('loading', 'boolean', 'false', 'Shows a spinner, disables interaction, sets `aria-busy`.'),
+        p('selected', 'boolean', undefined, 'Toggle state. When defined, `aria-pressed` is set.'),
+        p('badge', 'number | string | boolean', undefined, 'Corner badge: number/text, or `true` for a dot.'),
+        p('shape', "'round' | 'square'", "'round'", 'Pill or rounded-rectangle shape.'),
+        p('fullWidth', 'boolean', 'false', 'Fill the container width.'),
+        p('as', 'ElementType', "'button'", 'Render another element, e.g. `a` or a router `Link`.'),
+        p('href / target / rel', 'string', undefined, 'Used when rendering as a link.'),
+        p('disabled', 'boolean', 'false', 'Disable the button.'),
+      ]
+    }],
     accessibility: ['Native `<button>` semantics, with `type="button"` by default (so it never submits a form by accident).', 'Icon-only buttons must have an `aria-label`.', 'Visible focus ring (`:focus-visible`), 48px minimum target via padding in `lg`, state layers for hover/pressed.', 'When `as="a"`, disabled/loading apply `aria-disabled` and block clicks.'],
   },
   {
@@ -96,40 +107,47 @@ export const inputPages: DocPage[] = [
     description: 'Single-line text field with floating label, adornments, helper text, validation state, password toggle and clear button.',
     imports: ['Input'],
     examples: [
-      { title: 'Variants', layout: 'row', code: `<>
+      {
+        title: 'Variants', layout: 'row', code: `<>
   <Input label="Outlined" />
   <Input label="Filled" variant="filled" />
   <Input label="With value" defaultValue="Hello" />
 </>` },
-      { title: 'Helper text and errors', code: `() => {
+      {
+        title: 'Helper text and errors', code: `() => {
   const [v, setV] = useState('hi');
   const invalid = !v.includes('@');
   return <Input label="Email" value={v} onChange={(e) => setV(e.target.value)} error={invalid} helperText={invalid ? 'Enter a valid email address' : 'We will never share it'} />;
 }` },
-      { title: 'Adornments', code: `<>
+      {
+        title: 'Adornments', code: `<>
   <Input label="Search" startAdornment={<Icon name="search" />} />
   <Input label="Amount" startAdornment="$" endAdornment="USD" type="number" />
   <Input label="Email" variant="filled" startAdornment={<Icon name="mail" />} />
 </>` },
-      { title: 'Password, clear and counter', code: `<>
+      {
+        title: 'Password, clear and counter', code: `<>
   <Input label="Password" type="password" defaultValue="secret" />
   <Input label="Clearable" clearable defaultValue="Clear me" />
   <Input label="Username" maxLength={12} showCounter helperText="Letters and numbers" />
 </>` },
-      { title: 'Sizes, disabled and full width', layout: 'column', code: `<>
+      {
+        title: 'Sizes, disabled and full width', layout: 'column', code: `<>
   <Input label="Small" size="sm" />
   <Input label="Disabled" disabled defaultValue="Can't edit" />
   <Input label="Full width" fullWidth placeholder="Placeholder shows once focused" />
 </>` },
     ],
-    api: [{ name: 'Input', description: 'Extends native `<input>` attributes (`type`, `value`, `defaultValue`, `placeholder`, `maxLength`, …) and forwards `ref` to the input element. Works controlled and uncontrolled.', props: [
-      ...fieldProps,
-      p('clearable', 'boolean', 'false', 'Show a × button while the field has a value.'),
-      p('onClear', '() => void', undefined, 'Called after the clear button is pressed.'),
-      p('showCounter', 'boolean', 'false', 'Show `length / maxLength` (requires `maxLength`).'),
-      p('wrapperClassName', 'string', undefined, 'Class for the outer wrapper (`className` targets the native input).'),
-      p('type', 'string', "'text'", '`password` adds a show/hide toggle.'),
-    ] }],
+    api: [{
+      name: 'Input', description: 'Extends native `<input>` attributes (`type`, `value`, `defaultValue`, `placeholder`, `maxLength`, …) and forwards `ref` to the input element. Works controlled and uncontrolled.', props: [
+        ...fieldProps,
+        p('clearable', 'boolean', 'false', 'Show a × button while the field has a value.'),
+        p('onClear', '() => void', undefined, 'Called after the clear button is pressed.'),
+        p('showCounter', 'boolean', 'false', 'Show `length / maxLength` (requires `maxLength`).'),
+        p('wrapperClassName', 'string', undefined, 'Class for the outer wrapper (`className` targets the native input).'),
+        p('type', 'string', "'text'", '`password` adds a show/hide toggle.'),
+      ]
+    }],
     accessibility: ['The label is a real `<label>` linked by `id` (auto-generated when omitted).', 'Helper/error text is linked with `aria-describedby`; errors set `aria-invalid`.', 'The password and clear buttons have accessible names.'],
   },
   {
@@ -139,23 +157,27 @@ export const inputPages: DocPage[] = [
     description: 'Multi-line text field with the same look as Input, optional auto-resizing and a character counter.',
     imports: ['Textarea'],
     examples: [
-      { title: 'Basic', code: `<>
+      {
+        title: 'Basic', code: `<>
   <Textarea label="Message" />
   <Textarea label="Filled" variant="filled" defaultValue={'Line one\\nLine two'} />
 </>` },
       { title: 'Auto resize', description: 'Grows with content up to `maxRows`, then scrolls.', code: `<Textarea label="Notes" autoResize minRows={2} maxRows={6} fullWidth helperText="Keep typing…" />`, layout: 'block' },
-      { title: 'Counter and validation', code: `() => {
+      {
+        title: 'Counter and validation', code: `() => {
   const [v, setV] = useState('');
   return <Textarea label="Bio" value={v} onChange={(e) => setV(e.target.value)} maxLength={120} showCounter error={v.length > 0 && v.length < 10} helperText={v.length < 10 ? 'Write at least 10 characters' : ' '} />;
 }` },
     ],
-    api: [{ name: 'Textarea', description: 'Extends native `<textarea>` attributes and forwards `ref`.', props: [
-      ...fieldProps,
-      p('autoResize', 'boolean', 'false', 'Grow with the content.'),
-      p('minRows', 'number', '3', 'Minimum visible rows.'),
-      p('maxRows', 'number', undefined, 'Maximum rows when `autoResize` is on.'),
-      p('showCounter', 'boolean', 'false', 'Show `length / maxLength` (requires `maxLength`).'),
-    ] }],
+    api: [{
+      name: 'Textarea', description: 'Extends native `<textarea>` attributes and forwards `ref`.', props: [
+        ...fieldProps,
+        p('autoResize', 'boolean', 'false', 'Grow with the content.'),
+        p('minRows', 'number', '3', 'Minimum visible rows.'),
+        p('maxRows', 'number', undefined, 'Maximum rows when `autoResize` is on.'),
+        p('showCounter', 'boolean', 'false', 'Show `length / maxLength` (requires `maxLength`).'),
+      ]
+    }],
     accessibility: ['Same labelling and error semantics as `Input`.'],
   },
   {
@@ -166,7 +188,8 @@ export const inputPages: DocPage[] = [
     imports: ['InputTags'],
     examples: [
       { title: 'Basic', code: `<InputTags label="Skills" placeholder="Type and press Enter" defaultValue={['React', 'TypeScript']} />` },
-      { title: 'Controlled', code: `() => {
+      {
+        title: 'Controlled', code: `() => {
   const [tags, setTags] = useState(['design', 'dev']);
   return (
     <Stack spacing={2} style={{ width: 360 }}>
@@ -174,30 +197,35 @@ export const inputPages: DocPage[] = [
       <span>Value: {JSON.stringify(tags)}</span>
     </Stack>
   );
-}`, layout: 'block' },
-      { title: 'Validation, limit and duplicates', code: `<InputTags
+}`, layout: 'block'
+      },
+      {
+        title: 'Validation, limit and duplicates', code: `<InputTags
   label="Invite by email"
   variant="filled"
   max={4}
   fullWidth
   helperText="Up to 4 addresses"
   validate={(t) => /^\\S+@\\S+\\.\\S+$/.test(t) || 'Not a valid email'}
-/>`, layout: 'block' },
+/>`, layout: 'block'
+      },
       { title: 'Custom delimiters', description: 'Use Space and Tab as extra delimiters.', code: `<InputTags label="Keywords" delimiters={['Enter', ',', ' ', 'Tab']} allowDuplicates fullWidth />`, layout: 'block' },
     ],
-    api: [{ name: 'InputTags', props: [
-      p('value', 'string[]', undefined, 'Tags (controlled).'),
-      p('defaultValue', 'string[]', '[]', 'Initial tags (uncontrolled).'),
-      p('onChange', '(tags: string[]) => void', undefined, 'Called when tags change.'),
-      p('placeholder', 'string', undefined, 'Placeholder for the text input.'),
-      p('delimiters', 'string[]', "['Enter', ',']", 'Keys that commit the typed text.'),
-      p('max', 'number', undefined, 'Maximum number of tags. Shows a counter.'),
-      p('allowDuplicates', 'boolean', 'false', 'Allow the same tag twice.'),
-      p('validate', '(tag: string) => boolean | string', undefined, 'Return `true` to accept, `false` or an error message to reject.'),
-      p('addOnBlur', 'boolean', 'true', 'Commit pending text when the field loses focus.'),
-      p('onReject', "(tag, reason: 'duplicate' | 'max' | 'invalid') => void", undefined, 'Called when a tag is refused.'),
-      ...fieldProps,
-    ] }],
+    api: [{
+      name: 'InputTags', props: [
+        p('value', 'string[]', undefined, 'Tags (controlled).'),
+        p('defaultValue', 'string[]', '[]', 'Initial tags (uncontrolled).'),
+        p('onChange', '(tags: string[]) => void', undefined, 'Called when tags change.'),
+        p('placeholder', 'string', undefined, 'Placeholder for the text input.'),
+        p('delimiters', 'string[]', "['Enter', ',']", 'Keys that commit the typed text.'),
+        p('max', 'number', undefined, 'Maximum number of tags. Shows a counter.'),
+        p('allowDuplicates', 'boolean', 'false', 'Allow the same tag twice.'),
+        p('validate', '(tag: string) => boolean | string', undefined, 'Return `true` to accept, `false` or an error message to reject.'),
+        p('addOnBlur', 'boolean', 'true', 'Commit pending text when the field loses focus.'),
+        p('onReject', "(tag, reason: 'duplicate' | 'max' | 'invalid') => void", undefined, 'Called when a tag is refused.'),
+        ...fieldProps,
+      ]
+    }],
     accessibility: ['Each tag is a chip with a labelled remove button; the text input keeps the field label.', 'Backspace in an empty input removes the last tag, so mouse use is optional.'],
   },
   {
@@ -207,17 +235,20 @@ export const inputPages: DocPage[] = [
     description: 'Lets people select one or more options. Supports an indeterminate state for “select all” patterns.',
     imports: ['Checkbox'],
     examples: [
-      { title: 'Basic', layout: 'column', code: `<>
+      {
+        title: 'Basic', layout: 'column', code: `<>
   <Checkbox label="Accept terms" />
   <Checkbox label="Checked by default" defaultChecked />
   <Checkbox label="Disabled" disabled />
   <Checkbox label="Disabled checked" disabled defaultChecked />
 </>` },
-      { title: 'Description and label placement', layout: 'column', code: `<>
+      {
+        title: 'Description and label placement', layout: 'column', code: `<>
   <Checkbox label="Email notifications" description="Receive a summary every Monday" defaultChecked />
   <Checkbox label="Label first" labelPlacement="start" />
 </>` },
-      { title: 'Indeterminate (select all)', layout: 'column', code: `() => {
+      {
+        title: 'Indeterminate (select all)', layout: 'column', code: `() => {
   const [items, setItems] = useState({ a: true, b: false, c: false });
   const all = Object.values(items).every(Boolean);
   const some = Object.values(items).some(Boolean);
@@ -232,21 +263,24 @@ export const inputPages: DocPage[] = [
     </>
   );
 }` },
-      { title: 'Colors and error', code: `<>
+      {
+        title: 'Colors and error', code: `<>
   <Checkbox label="Primary" defaultChecked />
   <Checkbox label="Secondary" color="secondary" defaultChecked />
   <Checkbox label="Tertiary" color="tertiary" defaultChecked />
   <Checkbox label="Error" error />
 </>` },
     ],
-    api: [{ name: 'Checkbox', description: 'Extends native `<input type="checkbox">` attributes (`checked`, `defaultChecked`, `onChange`, `name`, `value`, `disabled`…).', props: [
-      p('label', 'ReactNode', undefined, 'Visible label.'),
-      p('description', 'ReactNode', undefined, 'Secondary text under the label.'),
-      p('indeterminate', 'boolean', 'false', 'Partially selected state.'),
-      p('error', 'boolean', 'false', 'Error styling and `aria-invalid`.'),
-      p('color', "ColorRole", "'primary'", 'Colour of the checked state.'),
-      p('labelPlacement', "'end' | 'start'", "'end'", 'Side of the label.'),
-    ] }],
+    api: [{
+      name: 'Checkbox', description: 'Extends native `<input type="checkbox">` attributes (`checked`, `defaultChecked`, `onChange`, `name`, `value`, `disabled`…).', props: [
+        p('label', 'ReactNode', undefined, 'Visible label.'),
+        p('description', 'ReactNode', undefined, 'Secondary text under the label.'),
+        p('indeterminate', 'boolean', 'false', 'Partially selected state.'),
+        p('error', 'boolean', 'false', 'Error styling and `aria-invalid`.'),
+        p('color', "ColorRole", "'primary'", 'Colour of the checked state.'),
+        p('labelPlacement', "'end' | 'start'", "'end'", 'Side of the label.'),
+      ]
+    }],
     accessibility: ['Uses a real `<input type="checkbox">`, so it works with forms, keyboard (Space) and assistive tech.', 'The whole label is clickable; the hit area is 40×40px.'],
   },
   {
@@ -256,12 +290,14 @@ export const inputPages: DocPage[] = [
     description: 'Lets people choose exactly one option from a set. `RadioGroup` manages the value and shared `name`.',
     imports: ['RadioGroup', 'Radio'],
     examples: [
-      { title: 'Group', code: `<RadioGroup label="Plan" defaultValue="pro">
+      {
+        title: 'Group', code: `<RadioGroup label="Plan" defaultValue="pro">
   <Radio value="free" label="Free" />
   <Radio value="pro" label="Pro" />
   <Radio value="team" label="Team" />
 </RadioGroup>` },
-      { title: 'Horizontal and controlled', code: `() => {
+      {
+        title: 'Horizontal and controlled', code: `() => {
   const [v, setV] = useState('b');
   return (
     <Stack spacing={1}>
@@ -271,31 +307,37 @@ export const inputPages: DocPage[] = [
       <span>Selected: <b>{v}</b></span>
     </Stack>
   );
-}`, layout: 'block' },
-      { title: 'Descriptions and disabled', code: `<RadioGroup defaultValue="email" label="Contact me by">
+}`, layout: 'block'
+      },
+      {
+        title: 'Descriptions and disabled', code: `<RadioGroup defaultValue="email" label="Contact me by">
   <Radio value="email" label="Email" description="Best for non-urgent updates" />
   <Radio value="sms" label="SMS" description="Only for urgent alerts" />
   <Radio value="none" label="Do not contact" disabled />
 </RadioGroup>` },
     ],
     api: [
-      { name: 'RadioGroup', props: [
-        p('value', 'string', undefined, 'Selected value (controlled).'),
-        p('defaultValue', 'string', undefined, 'Initially selected value.'),
-        p('onChange', '(value: string) => void', undefined, 'Called with the new value.'),
-        p('name', 'string', 'auto', 'Shared `name` of the inputs.'),
-        p('label', 'ReactNode', undefined, 'Group label (also the accessible name).'),
-        p('orientation', "'vertical' | 'horizontal'", "'vertical'", 'Layout direction.'),
-        p('disabled', 'boolean', 'false', 'Disable all radios.'),
-        p('color', 'ColorRole', "'primary'", 'Colour for all radios.'),
-      ] },
-      { name: 'Radio', description: 'Extends native `<input type="radio">` attributes.', props: [
-        p('value', 'string', undefined, 'Value reported to the group.', true),
-        p('label', 'ReactNode', undefined, 'Visible label.'),
-        p('description', 'ReactNode', undefined, 'Secondary text.'),
-        p('color', 'ColorRole', undefined, 'Overrides the group colour.'),
-        p('disabled', 'boolean', undefined, 'Disable this option.'),
-      ] },
+      {
+        name: 'RadioGroup', props: [
+          p('value', 'string', undefined, 'Selected value (controlled).'),
+          p('defaultValue', 'string', undefined, 'Initially selected value.'),
+          p('onChange', '(value: string) => void', undefined, 'Called with the new value.'),
+          p('name', 'string', 'auto', 'Shared `name` of the inputs.'),
+          p('label', 'ReactNode', undefined, 'Group label (also the accessible name).'),
+          p('orientation', "'vertical' | 'horizontal'", "'vertical'", 'Layout direction.'),
+          p('disabled', 'boolean', 'false', 'Disable all radios.'),
+          p('color', 'ColorRole', "'primary'", 'Colour for all radios.'),
+        ]
+      },
+      {
+        name: 'Radio', description: 'Extends native `<input type="radio">` attributes.', props: [
+          p('value', 'string', undefined, 'Value reported to the group.', true),
+          p('label', 'ReactNode', undefined, 'Visible label.'),
+          p('description', 'ReactNode', undefined, 'Secondary text.'),
+          p('color', 'ColorRole', undefined, 'Overrides the group colour.'),
+          p('disabled', 'boolean', undefined, 'Disable this option.'),
+        ]
+      },
     ],
     accessibility: ['The group has `role="radiogroup"` labelled by its label.', 'Native radio inputs give arrow-key navigation inside the group.'],
   },
@@ -307,7 +349,8 @@ export const inputPages: DocPage[] = [
     imports: ['FileUpload'],
     examples: [
       { title: 'Dropzone', layout: 'block', code: `<FileUpload multiple hint="PNG, JPG or PDF up to 5 MB" accept="image/*,.pdf" maxSize={5 * 1024 * 1024} />` },
-      { title: 'Single image with validation feedback', layout: 'block', code: `() => {
+      {
+        title: 'Single image with validation feedback', layout: 'block', code: `() => {
   const [msg, setMsg] = useState('Choose an image smaller than 1 MB');
   return (
     <FileUpload
@@ -321,7 +364,8 @@ export const inputPages: DocPage[] = [
   );
 }` },
       { title: 'Button variant', layout: 'block', code: `<FileUpload variant="button" title="Attach files" multiple maxFiles={3} hint="Up to 3 files" />` },
-      { title: 'Controlled', layout: 'block', code: `() => {
+      {
+        title: 'Controlled', layout: 'block', code: `() => {
   const [files, setFiles] = useState([]);
   return (
     <Stack spacing={2}>
@@ -331,22 +375,24 @@ export const inputPages: DocPage[] = [
   );
 }` },
     ],
-    api: [{ name: 'FileUpload', props: [
-      p('accept', 'string', undefined, 'Allowed types, like the native attribute: `image/*,.pdf`.'),
-      p('multiple', 'boolean', 'false', 'Allow several files.'),
-      p('maxSize', 'number', undefined, 'Maximum bytes per file.'),
-      p('maxFiles', 'number', undefined, 'Maximum number of files.'),
-      p('value', 'File[]', undefined, 'Selected files (controlled).'),
-      p('defaultValue', 'File[]', '[]', 'Initial files.'),
-      p('onChange', '(files: File[]) => void', undefined, 'Called with the full list after adding or removing.'),
-      p('onReject', '(rejections: { file: File; reason: "type" | "size" | "count" }[]) => void', undefined, 'Called with refused files.'),
-      p('variant', "'dropzone' | 'button'", "'dropzone'", 'Drag-and-drop area or just a button.'),
-      p('title', 'ReactNode', undefined, 'Main text of the zone / button label.'),
-      p('hint', 'ReactNode', undefined, 'Secondary text.'),
-      p('showFileList', 'boolean', 'true', 'Show the list of selected files.'),
-      p('error / helperText', 'boolean / ReactNode', undefined, 'Error state and message.'),
-      p('disabled', 'boolean', 'false', 'Disable the control.'),
-    ] },
+    api: [{
+      name: 'FileUpload', props: [
+        p('accept', 'string', undefined, 'Allowed types, like the native attribute: `image/*,.pdf`.'),
+        p('multiple', 'boolean', 'false', 'Allow several files.'),
+        p('maxSize', 'number', undefined, 'Maximum bytes per file.'),
+        p('maxFiles', 'number', undefined, 'Maximum number of files.'),
+        p('value', 'File[]', undefined, 'Selected files (controlled).'),
+        p('defaultValue', 'File[]', '[]', 'Initial files.'),
+        p('onChange', '(files: File[]) => void', undefined, 'Called with the full list after adding or removing.'),
+        p('onReject', '(rejections: { file: File; reason: "type" | "size" | "count" }[]) => void', undefined, 'Called with refused files.'),
+        p('variant', "'dropzone' | 'button'", "'dropzone'", 'Drag-and-drop area or just a button.'),
+        p('title', 'ReactNode', undefined, 'Main text of the zone / button label.'),
+        p('hint', 'ReactNode', undefined, 'Secondary text.'),
+        p('showFileList', 'boolean', 'true', 'Show the list of selected files.'),
+        p('error / helperText', 'boolean / ReactNode', undefined, 'Error state and message.'),
+        p('disabled', 'boolean', 'false', 'Disable the control.'),
+      ]
+    },
     { name: 'formatBytes', props: [p('formatBytes', '(bytes: number) => string', undefined, 'Utility used for the file sizes, exported for convenience.')] }],
     accessibility: ['The dropzone is a keyboard-focusable `role="button"` (Enter/Space opens the dialog).', 'Rejection messages are announced with `role="alert"`; each remove button names its file.'],
   },
@@ -357,7 +403,8 @@ export const inputPages: DocPage[] = [
     description: 'Month calendar for choosing a date or a range, with min/max, disabled dates, localisation, a year picker and full keyboard navigation.',
     imports: ['Calendar'],
     examples: [
-      { title: 'Single date', code: `() => {
+      {
+        title: 'Single date', code: `() => {
   const [d, setD] = useState(new Date());
   return (
     <Stack spacing={2}>
@@ -365,8 +412,10 @@ export const inputPages: DocPage[] = [
       <span>Selected: <b>{d ? d.toDateString() : 'none'}</b></span>
     </Stack>
   );
-}`, layout: 'block' },
-      { title: 'Date range', code: `() => {
+}`, layout: 'block'
+      },
+      {
+        title: 'Date range', code: `() => {
   const [r, setR] = useState({ start: null, end: null });
   return (
     <Stack spacing={2}>
@@ -374,32 +423,37 @@ export const inputPages: DocPage[] = [
       <span>{r.start ? r.start.toDateString() : '…'} → {r.end ? r.end.toDateString() : '…'}</span>
     </Stack>
   );
-}`, layout: 'block' },
-      { title: 'Limits and disabled dates', description: 'Only the next 30 days are selectable, and weekends are disabled.', code: `() => {
+}`, layout: 'block'
+      },
+      {
+        title: 'Limits and disabled dates', description: 'Only the next 30 days are selectable, and weekends are disabled.', code: `() => {
   const today = new Date();
   const max = new Date(); max.setDate(max.getDate() + 30);
   return <Calendar min={today} max={max} disabledDate={(d) => d.getDay() === 0 || d.getDay() === 6} defaultValue={null} />;
 }` },
-      { title: 'Locale and week start', code: `<>
+      {
+        title: 'Locale and week start', code: `<>
   <Calendar locale="de-DE" weekStartsOn={1} defaultValue={new Date()} />
   <Calendar locale="ja-JP" showOutsideDays={false} defaultValue={new Date()} />
 </>` },
     ],
-    api: [{ name: 'Calendar', description: 'Two modes selected by `mode`. Extends native `<div>` attributes.', props: [
-      p('mode', "'single' | 'range'", "'single'", 'Selection mode.'),
-      p('value', 'Date | null  (single)  ·  { start, end }  (range)', undefined, 'Selected value (controlled).'),
-      p('defaultValue', 'same as value', undefined, 'Initial value (uncontrolled).'),
-      p('onChange', '(date: Date) => void  ·  (range: DateRange) => void', undefined, 'Called when the selection changes. In range mode it fires on the first click (`end: null`) and on the second.'),
-      p('month / defaultMonth', 'Date', undefined, 'Visible month (controlled / initial).'),
-      p('onMonthChange', '(month: Date) => void', undefined, 'Called when the visible month changes.'),
-      p('locale', 'string', "'en-US'", 'BCP 47 locale used by `Intl` for month and weekday names.'),
-      p('weekStartsOn', '0 | 1 | 2 | 3 | 4 | 5 | 6', '0', 'First day of week (0 = Sunday).'),
-      p('min / max', 'Date', undefined, 'Earliest / latest selectable date.'),
-      p('disabledDate', '(date: Date) => boolean', undefined, 'Return `true` to disable a date.'),
-      p('showOutsideDays', 'boolean', 'true', 'Show days of adjacent months.'),
-      p('showToday', 'boolean', 'false', 'Show a “Today” button.'),
-      p('disabled', 'boolean', 'false', 'Disable the whole calendar.'),
-    ] }],
+    api: [{
+      name: 'Calendar', description: 'Two modes selected by `mode`. Extends native `<div>` attributes.', props: [
+        p('mode', "'single' | 'range'", "'single'", 'Selection mode.'),
+        p('value', 'Date | null  (single)  ·  { start, end }  (range)', undefined, 'Selected value (controlled).'),
+        p('defaultValue', 'same as value', undefined, 'Initial value (uncontrolled).'),
+        p('onChange', '(date: Date) => void  ·  (range: DateRange) => void', undefined, 'Called when the selection changes. In range mode it fires on the first click (`end: null`) and on the second.'),
+        p('month / defaultMonth', 'Date', undefined, 'Visible month (controlled / initial).'),
+        p('onMonthChange', '(month: Date) => void', undefined, 'Called when the visible month changes.'),
+        p('locale', 'string', "'en-US'", 'BCP 47 locale used by `Intl` for month and weekday names.'),
+        p('weekStartsOn', '0 | 1 | 2 | 3 | 4 | 5 | 6', '0', 'First day of week (0 = Sunday).'),
+        p('min / max', 'Date', undefined, 'Earliest / latest selectable date.'),
+        p('disabledDate', '(date: Date) => boolean', undefined, 'Return `true` to disable a date.'),
+        p('showOutsideDays', 'boolean', 'true', 'Show days of adjacent months.'),
+        p('showToday', 'boolean', 'false', 'Show a “Today” button.'),
+        p('disabled', 'boolean', 'false', 'Disable the whole calendar.'),
+      ]
+    }],
     accessibility: ['Implemented as an ARIA `grid`; arrow keys move by day/week, Home/End go to the row ends, PageUp/PageDown change month (Shift = year).', 'Each day has a full-date accessible name; today uses `aria-current="date"`.', 'Disabled dates are exposed with `aria-disabled`.'],
   },
   {
@@ -409,7 +463,8 @@ export const inputPages: DocPage[] = [
     description: 'Interactive or read-only rating control with three built-in icon presets (`star`, `heart`, `thumb`), custom icon support, configurable scale and half-step precision.',
     imports: ['Rating'],
     examples: [
-      { title: 'Basic and controlled', code: `() => {
+      {
+        title: 'Basic and controlled', code: `() => {
   const [val, setVal] = useState(3);
   return (
     <Stack spacing={2}>
@@ -418,17 +473,22 @@ export const inputPages: DocPage[] = [
       <Rating defaultValue={3.5} precision={0.5} readOnly showValue />
     </Stack>
   );
-}`, layout: 'block' },
-      { title: 'Built-in icon presets', description: 'Three icons ship out of the box: `star`, `heart` and `thumb`.', layout: 'column', code: `<>
+}`, layout: 'block'
+      },
+      {
+        title: 'Built-in icon presets', description: 'Three icons ship out of the box: `star`, `heart` and `thumb`.', layout: 'column', code: `<>
   <Rating icon="star" defaultValue={4} color="warning" />
   <Rating icon="heart" defaultValue={3} color="error" />
   <Rating icon="thumb" defaultValue={4} color="primary" />
 </>` },
-      { title: 'Custom scale and half precision', code: `<>
+      {
+        title: 'Custom scale and half precision', code: `<>
   <Rating max={10} defaultValue={7} size="sm" showValue />
   <Rating max={5} precision={0.5} defaultValue={3.5} size="lg" showValue />
-</>`, layout: 'column' },
-      { title: 'Custom icons and labels', description: 'Pass any `ReactNode` or a render function `(state) => ReactNode`, plus `labels` for step descriptions.', layout: 'column', code: `() => {
+</>`, layout: 'column'
+      },
+      {
+        title: 'Custom icons and labels', description: 'Pass any `ReactNode` or a render function `(state) => ReactNode`, plus `labels` for step descriptions.', layout: 'column', code: `() => {
   const [hovered, setHovered] = useState(null);
   const [val, setVal] = useState(4);
   const labels = ['Terrible', 'Bad', 'Okay', 'Good', 'Great'];
@@ -453,31 +513,34 @@ export const inputPages: DocPage[] = [
     </Stack>
   );
 }` },
-      { title: 'Sizes and states', layout: 'column', code: `<>
+      {
+        title: 'Sizes and states', layout: 'column', code: `<>
   <Rating size="sm" defaultValue={3} />
   <Rating size="md" defaultValue={3} />
   <Rating size="lg" defaultValue={3} />
   <Rating disabled defaultValue={2} />
 </>` },
     ],
-    api: [{ name: 'Rating', description: 'Extends native `<div>` attributes and forwards `ref`.', props: [
-      p('value / defaultValue', 'number', '0', 'Rating value (controlled / initial).'),
-      p('onChange', '(value: number) => void', undefined, 'Called when the rating changes.'),
-      p('onHoverChange', '(value: number | null) => void', undefined, 'Called when pointer hover preview changes.'),
-      p('max', 'number', '5', 'Maximum scale value.'),
-      p('precision', '1 | 0.5', '1', 'Step precision (whole or half icons).'),
-      p('icon', "'star' | 'heart' | 'thumb' | ReactNode | ((state) => ReactNode)", "'star'", 'Built-in preset, custom icon, or render function.'),
-      p('emptyIcon', 'ReactNode', undefined, 'Custom icon for the unfilled state.'),
-      p('size', "'sm' | 'md' | 'lg' | number", "'md'", '20 / 28 / 36px, or any px number.'),
-      p('color', "'primary' | 'secondary' | 'tertiary' | 'error' | 'success' | 'warning' | 'info'", "'warning'", 'Colour role for filled icons.'),
-      p('animated', 'boolean', 'true', 'Hover and click pop animation (respects `prefers-reduced-motion`).'),
-      p('clearable', 'boolean', 'false', 'Clicking the active value resets to `0`.'),
-      p('readOnly', 'boolean', 'false', 'Display-only mode.'),
-      p('disabled', 'boolean', 'false', 'Disable interaction.'),
-      p('labels', 'string[]', undefined, 'Per-step accessible labels (1-indexed).'),
-      p('showValue', 'boolean', 'false', 'Show numeric value beside the icons.'),
-      p('name', 'string', undefined, 'Hidden input name for form submission.'),
-    ] }],
+    api: [{
+      name: 'Rating', description: 'Extends native `<div>` attributes and forwards `ref`.', props: [
+        p('value / defaultValue', 'number', '0', 'Rating value (controlled / initial).'),
+        p('onChange', '(value: number) => void', undefined, 'Called when the rating changes.'),
+        p('onHoverChange', '(value: number | null) => void', undefined, 'Called when pointer hover preview changes.'),
+        p('max', 'number', '5', 'Maximum scale value.'),
+        p('precision', '1 | 0.5', '1', 'Step precision (whole or half icons).'),
+        p('icon', "'star' | 'heart' | 'thumb' | ReactNode | ((state) => ReactNode)", "'star'", 'Built-in preset, custom icon, or render function.'),
+        p('emptyIcon', 'ReactNode', undefined, 'Custom icon for the unfilled state.'),
+        p('size', "'sm' | 'md' | 'lg' | number", "'md'", '20 / 28 / 36px, or any px number.'),
+        p('color', "'primary' | 'secondary' | 'tertiary' | 'error' | 'success' | 'warning' | 'info'", "'warning'", 'Colour role for filled icons.'),
+        p('animated', 'boolean', 'true', 'Hover and click pop animation (respects `prefers-reduced-motion`).'),
+        p('clearable', 'boolean', 'false', 'Clicking the active value resets to `0`.'),
+        p('readOnly', 'boolean', 'false', 'Display-only mode.'),
+        p('disabled', 'boolean', 'false', 'Disable interaction.'),
+        p('labels', 'string[]', undefined, 'Per-step accessible labels (1-indexed).'),
+        p('showValue', 'boolean', 'false', 'Show numeric value beside the icons.'),
+        p('name', 'string', undefined, 'Hidden input name for form submission.'),
+      ]
+    }],
     accessibility: [
       'Interactive mode uses `role="slider"` with `aria-valuemin`, `aria-valuemax`, `aria-valuenow` and `aria-valuetext`.',
       'Keyboard support: `ArrowRight`/`ArrowUp` increment by `precision`, `ArrowLeft`/`ArrowDown` decrement, `Home`/`End` jump to ends, and `0`/`Backspace`/`Delete` clear when `clearable` is true.',

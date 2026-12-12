@@ -47,6 +47,8 @@ export { Chip } from './components/Chip/Chip';
 export type { ChipProps } from './components/Chip/Chip';
 export { Collapse } from './components/Collapse/Collapse';
 export type { CollapseProps } from './components/Collapse/Collapse';
+export { CommandPalette } from './components/CommandPalette/CommandPalette';
+export type { CommandPaletteProps, CommandItem } from './components/CommandPalette/CommandPalette';
 export { ContextMenu } from './components/ContextMenu/ContextMenu';
 export type { ContextMenuProps, ContextMenuItem } from './components/ContextMenu/ContextMenu';
 export { Dialog } from './components/Dialog/Dialog';

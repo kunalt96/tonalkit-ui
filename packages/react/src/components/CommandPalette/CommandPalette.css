@@ -1,0 +1,292 @@
+.tk-cmd-trigger {
+  display: inline-flex;
+}
+
+.tk-cmd {
+  position: fixed;
+  inset: 0;
+  z-index: var(--tk-z-modal, 300);
+}
+
+.tk-cmd__backdrop {
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, var(--tk-color-scrim) 32%, transparent);
+  opacity: 0;
+  transition: opacity var(--tk-duration-short4) var(--tk-easing-standard);
+}
+
+.tk-cmd--open .tk-cmd__backdrop {
+  opacity: 1;
+}
+
+.tk-cmd__wrap {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: min(12vh, 96px) 16px 24px;
+  overflow-y: auto;
+}
+
+.tk-cmd__panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-height: min(72vh, 540px);
+  border-radius: var(--tk-radius-xl);
+  background: var(--tk-color-surface-container-high);
+  color: var(--tk-color-on-surface);
+  box-shadow: var(--tk-elevation-3);
+  border: 1px solid var(--tk-color-outline-variant);
+  overflow: hidden;
+  outline: none;
+  opacity: 0;
+  transform: scale(0.96) translateY(-8px);
+  transition:
+    opacity var(--tk-duration-short4) var(--tk-easing-standard),
+    transform var(--tk-duration-medium2) var(--tk-easing-emphasized-decelerate);
+}
+
+.tk-cmd--open .tk-cmd__panel {
+  opacity: 1;
+  transform: none;
+}
+
+.tk-cmd__panel--sm { max-width: 440px; }
+.tk-cmd__panel--md { max-width: 580px; }
+.tk-cmd__panel--lg { max-width: 720px; }
+
+.tk-cmd__breadcrumbs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px 0;
+  font: var(--tk-type-label-medium);
+  color: var(--tk-color-on-surface-variant);
+}
+
+.tk-cmd__back {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--tk-radius-full);
+  background: var(--tk-color-surface-container-highest);
+  color: var(--tk-color-on-surface);
+  cursor: pointer;
+}
+
+.tk-cmd__back:hover {
+  background: color-mix(in srgb, var(--tk-color-on-surface) 12%, transparent);
+}
+
+.tk-cmd__crumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.tk-cmd__crumb-sep {
+  opacity: 0.5;
+}
+
+.tk-cmd__search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--tk-color-outline-variant);
+}
+
+.tk-cmd__search-icon {
+  flex: none;
+  color: var(--tk-color-on-surface-variant);
+}
+
+.tk-cmd__input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--tk-color-on-surface);
+  font: var(--tk-type-body-large);
+}
+
+.tk-cmd__input::placeholder {
+  color: var(--tk-color-on-surface-variant);
+}
+
+.tk-cmd__clear {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--tk-radius-full);
+  background: transparent;
+  color: var(--tk-color-on-surface-variant);
+  cursor: pointer;
+}
+
+.tk-cmd__clear:hover {
+  background: color-mix(in srgb, var(--tk-color-on-surface) 8%, transparent);
+}
+
+.tk-cmd__list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 8px;
+}
+
+.tk-cmd__empty {
+  padding: 32px 16px;
+  text-align: center;
+  font: var(--tk-type-body-medium);
+  color: var(--tk-color-on-surface-variant);
+}
+
+.tk-cmd__group + .tk-cmd__group {
+  margin-top: 6px;
+}
+
+.tk-cmd__group-label {
+  padding: 6px 12px 4px;
+  font: var(--tk-type-label-small);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--tk-color-primary);
+}
+
+.tk-cmd__item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: var(--tk-radius-md);
+  background: transparent;
+  color: var(--tk-color-on-surface);
+  font: var(--tk-type-body-medium);
+  text-align: start;
+  cursor: pointer;
+  transition: background-color var(--tk-duration-short2) var(--tk-easing-standard);
+}
+
+.tk-cmd__item--active {
+  background: var(--tk-color-secondary-container);
+  color: var(--tk-color-on-secondary-container);
+}
+
+.tk-cmd__item--disabled {
+  opacity: 0.38;
+  pointer-events: none;
+}
+
+.tk-cmd__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  color: var(--tk-color-on-surface-variant);
+}
+
+.tk-cmd__item--active .tk-cmd__icon {
+  color: inherit;
+}
+
+.tk-cmd__icon > svg {
+  width: 20px;
+  height: 20px;
+}
+
+.tk-cmd__text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.tk-cmd__label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 500;
+}
+
+.tk-cmd__desc {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font: var(--tk-type-body-small);
+  color: var(--tk-color-on-surface-variant);
+}
+
+.tk-cmd__item--active .tk-cmd__desc {
+  color: inherit;
+  opacity: 0.85;
+}
+
+.tk-cmd__keys {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex: none;
+}
+
+.tk-cmd__kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: var(--tk-radius-xs);
+  background: var(--tk-color-surface-container-highest);
+  border: 1px solid var(--tk-color-outline-variant);
+  color: var(--tk-color-on-surface-variant);
+  font: var(--tk-type-label-small);
+  font-family: inherit;
+}
+
+.tk-cmd__arrow {
+  flex: none;
+  color: var(--tk-color-on-surface-variant);
+}
+
+.tk-cmd__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 16px;
+  border-top: 1px solid var(--tk-color-outline-variant);
+  background: var(--tk-color-surface-container);
+  font: var(--tk-type-label-small);
+  color: var(--tk-color-on-surface-variant);
+}
+
+.tk-cmd__footer > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tk-cmd__backdrop,
+  .tk-cmd__panel {
+    transition: none;
+  }
+}

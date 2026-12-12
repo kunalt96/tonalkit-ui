@@ -53,7 +53,7 @@ Tokens (colours, type scale, shape, elevation, motion, z-index, spacing) become 
 
 **Navigation:** Tabs, Breadcrumb, Pagination (`usePagination`), Stepper, Navbar, Sidebar, TreeView
 
-**Surfaces & overlays:** Modal, Dialog, Tooltip, Popover, ContextMenu (double right-click)
+**Surfaces & overlays:** Modal, Dialog, CommandPalette, Tooltip, Popover, ContextMenu (double right-click)
 
 Every component is typed, forwards refs and accepts native HTML attributes. Full documentation with live examples and API tables is in the repository's `docs` site.
 

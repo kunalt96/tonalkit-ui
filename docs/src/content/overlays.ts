@@ -304,4 +304,136 @@ export const overlayPages: DocPage[] = [
     ],
     accessibility: ['The menu is `role="menu"` with `menuitem` children. Arrow keys, Home/End move focus; Enter/Space select; Escape/Tab close and return focus.', 'Keyboard users open it with the Menu key or Shift+F10 on the focused area (make the area focusable with `tabIndex={0}`).', 'Because a double right-click is not discoverable, always offer the same actions elsewhere (e.g. a “more” button).'],
   },
+  {
+    slug: 'command-palette',
+    title: 'CommandPalette',
+    group: 'Surfaces & Overlays',
+    description: 'VS Code-style command palette for quick navigation and workflow execution. Opens via `⌘K` / `Ctrl+K` (configurable) or any trigger button, with fuzzy search, grouped commands and nested sub-menus.',
+    imports: ['CommandPalette'],
+    examples: [
+      { title: 'Button trigger and keyboard shortcut (⌘K / Ctrl+K)', description: 'Press `⌘K` / `Ctrl+K` anywhere or click the button to open.', code: `() => {
+  const [open, setOpen] = useState(false);
+  const toast = useToast();
+  const items = [
+    { id: 'home', label: 'Go to Home', description: 'Navigate to overview', group: 'Navigation', icon: <Icon name="home" />, shortcut: ['G', 'H'], onSelect: () => toast.info('Navigated to Home') },
+    { id: 'settings', label: 'Open Settings', description: 'Workspace preferences', group: 'Navigation', icon: <Icon name="settings" />, shortcut: ['⌘', ','], onSelect: () => toast.info('Opened Settings') },
+    { id: 'new-file', label: 'Create New File', group: 'Actions', icon: <Icon name="add" />, keywords: ['create', 'add'], shortcut: ['⌘', 'N'], onSelect: () => toast.success('New file created') },
+    { id: 'upload', label: 'Upload Assets', group: 'Actions', icon: <Icon name="upload" />, onSelect: () => toast.info('Upload started') },
+    { id: 'delete', label: 'Delete Workspace', group: 'Danger', icon: <Icon name="delete" />, disabled: true },
+  ];
+  return (
+    <>
+      <Button variant="tonal" startIcon={<Icon name="search" />} onClick={() => setOpen(true)}>Open Command Palette (⌘K)</Button>
+      <CommandPalette open={open} onOpenChange={setOpen} items={items} />
+    </>
+  );
+}` },
+      { title: 'Nested workflows (drill-down)', description: 'Items with `children` drill down into a sub-menu with breadcrumb navigation. Press `Backspace` or `Esc` to go back.', code: `() => {
+  const toast = useToast();
+  const items = [
+    {
+      id: 'theme',
+      label: 'Switch Theme',
+      description: 'Change colour scheme',
+      group: 'Preferences',
+      icon: <Icon name="settings" />,
+      children: [
+        { id: 'blue', label: 'Blue Theme', onSelect: () => toast.success('Switched to Blue') },
+        { id: 'pink', label: 'Pink Theme', onSelect: () => toast.success('Switched to Pink') },
+        { id: 'dark', label: 'Dark Theme', onSelect: () => toast.success('Switched to Dark') },
+      ],
+    },
+    {
+      id: 'git',
+      label: 'Git Workflows',
+      group: 'Developer',
+      icon: <Icon name="folder" />,
+      children: [
+        { id: 'commit', label: 'Git: Commit Staged', shortcut: ['⌘', '↵'], onSelect: () => toast.info('Committed') },
+        { id: 'push', label: 'Git: Push to Origin', onSelect: () => toast.info('Pushed') },
+      ],
+    },
+  ];
+  return (
+    <CommandPalette
+      shortcut={false}
+      items={items}
+      trigger={<Button variant="outlined" startIcon={<Icon name="dashboard" />}>Workflow Palette</Button>}
+    />
+  );
+}` },
+      { title: 'Navigate to another page', description: 'Set `href` on any item (and optionally `onSelect` to show a toast or track navigation) to jump directly to another route.', code: `() => {
+  const toast = useToast();
+  const items = [
+    { id: 'install', label: 'Installation', description: 'Get started with TonalKit', group: 'Guides', icon: <Icon name="download" />, href: '#/installation', onSelect: () => toast.info('Opening Installation…') },
+    { id: 'theming', label: 'Theming Guide', description: 'Tokens, colours and custom themes', group: 'Guides', icon: <Icon name="settings" />, href: '#/theming', onSelect: () => toast.info('Opening Theming…') },
+    { id: 'button', label: 'Button Component', group: 'Components', icon: <Icon name="star" />, href: '#/components/button', onSelect: () => toast.info('Opening Button…') },
+    { id: 'treeview', label: 'TreeView Component', group: 'Components', icon: <Icon name="folder" />, href: '#/components/tree-view', onSelect: () => toast.info('Opening TreeView…') },
+    { id: 'rating', label: 'Rating Component', group: 'Components', icon: <Icon name="favorite" />, href: '#/components/rating', onSelect: () => toast.info('Opening Rating…') },
+  ];
+  return (
+    <CommandPalette
+      shortcut={false}
+      placeholder="Jump to a docs page…"
+      items={items}
+      trigger={<Button variant="tonal" startIcon={<Icon name="chevron-right" />}>Navigate Docs</Button>}
+    />
+  );
+}` },
+      { title: 'Custom shortcut and size', description: 'Pass `shortcut="mod+shift+p"` or `shortcut={false}` to disable the global listener.', code: `() => {
+  const toast = useToast();
+  const items = [
+    { id: 'docs', label: 'Search Documentation', icon: <Icon name="file" />, onSelect: () => toast.info('Searching docs…') },
+    { id: 'profile', label: 'View Profile', icon: <Icon name="person" />, onSelect: () => toast.info('Opening profile…') },
+  ];
+  return (
+    <CommandPalette
+      size="lg"
+      shortcut="mod+shift+p"
+      placeholder="Run a workflow command…"
+      items={items}
+      trigger={({ open }) => <Button onClick={open}>Open Large Palette (⌘⇧P)</Button>}
+    />
+  );
+}` },
+    ],
+    api: [
+      { name: 'CommandPalette', description: htmlNote, props: [
+        p('items', 'CommandItem<T>[]', undefined, 'List of commands and nested workflows.', true),
+        p('open / defaultOpen', 'boolean', 'false', 'Visibility (controlled / initial).'),
+        p('onOpenChange', '(open: boolean) => void', undefined, 'Called when the palette opens or closes.'),
+        p('onSelect', '(item: CommandItem<T>) => void', undefined, 'Called when a leaf command is executed.'),
+        p('query / onQueryChange', 'string / (q: string) => void', "''", 'Search query (controlled / change handler).'),
+        p('shortcut', 'string | false', "'mod+k'", 'Global keyboard shortcut (`mod` = `⌘` on Mac, `Ctrl` on Windows/Linux), or `false` to disable.'),
+        p('placeholder', 'string', "'Type a command or search…'", 'Search input placeholder.'),
+        p('emptyText', 'ReactNode', "'No matching commands found.'", 'Content shown when no items match.'),
+        p('closeOnSelect', 'boolean', 'true', 'Close after executing a leaf command.'),
+        p('closeOnBackdrop', 'boolean', 'true', 'Close when clicking the backdrop.'),
+        p('closeOnEsc', 'boolean', 'true', 'Close on Escape at root level.'),
+        p('showFooter', 'boolean', 'true', 'Show keyboard hint bar in the footer.'),
+        p('filter', '(item, query) => boolean', undefined, 'Custom search filter predicate.'),
+        p('trigger', 'ReactNode | ((ctx) => ReactNode)', undefined, 'Optional button/element to open the palette.'),
+        p('size', "'sm' | 'md' | 'lg'", "'md'", 'Panel width 440 / 580 / 720px.'),
+      ] },
+      { name: 'CommandItem<T>', props: [
+        p('id', 'string', undefined, 'Unique command id.', true),
+        p('label', 'string', undefined, 'Primary command label.', true),
+        p('description', 'ReactNode', undefined, 'Secondary supporting text.'),
+        p('group', 'string', undefined, 'Category heading.'),
+        p('icon', 'ReactNode', undefined, 'Leading icon.'),
+        p('shortcut', 'string | string[]', undefined, 'Shortcut keys displayed on the right.'),
+        p('keywords', 'string[]', undefined, 'Extra search terms matched during filtering.'),
+        p('href', 'string', undefined, 'URL navigated on select.'),
+        p('disabled', 'boolean', 'false', 'Disable selection.'),
+        p('onSelect', '(item: CommandItem<T>) => void', undefined, 'Per-item execution handler.'),
+        p('children', 'CommandItem<T>[]', undefined, 'Nested sub-commands (drills down on select).'),
+        p('data', 'T', undefined, 'Optional custom payload.'),
+      ] },
+    ],
+    accessibility: [
+      'Renders as a modal `dialog` with `aria-modal="true"`, focus trap, scroll lock and focus restoration on close.',
+      'The search input uses `role="combobox"` linked to `role="listbox"` and `role="option"` items via `aria-controls` and `aria-activedescendant`.',
+      'Keyboard navigation: `ArrowDown` / `ArrowUp` move selection, `Home` / `End` jump to ends, `Enter` executes or drills down, `Backspace` (when empty) goes back, and `Escape` goes back or closes.',
+    ],
+  },
 ];
