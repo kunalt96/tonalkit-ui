@@ -1,0 +1,498 @@
+.tk-datagrid {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  background: var(--tk-color-surface);
+  color: var(--tk-color-on-surface);
+  border: 1px solid var(--tk-color-outline-variant);
+  border-radius: var(--tk-radius-lg);
+  overflow: hidden;
+  font: var(--tk-type-body-medium);
+}
+
+.tk-datagrid__toolbar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--tk-color-outline-variant);
+  background: var(--tk-color-surface-container-low);
+}
+
+.tk-datagrid__toolbar-left {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  min-width: 0;
+}
+
+.tk-datagrid__toolbar-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+}
+
+.tk-datagrid__search {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  min-width: 200px;
+  max-width: 280px;
+  padding: 0 10px;
+  border: 1px solid var(--tk-color-outline-variant);
+  border-radius: var(--tk-radius-full);
+  background: var(--tk-color-surface);
+  color: var(--tk-color-on-surface-variant);
+}
+
+.tk-datagrid__search:focus-within {
+  border-color: var(--tk-color-primary);
+}
+
+.tk-datagrid__search input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--tk-color-on-surface);
+  font: var(--tk-type-body-small);
+}
+
+.tk-datagrid__search-clear {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--tk-color-on-surface-variant);
+  cursor: pointer;
+}
+
+.tk-datagrid__search-clear:hover {
+  background: color-mix(in srgb, var(--tk-color-on-surface) 8%, transparent);
+}
+
+.tk-datagrid__row-wrap {
+  display: flex;
+  flex-direction: column;
+}
+
+.tk-datagrid__cell--detail {
+  justify-content: center;
+  padding: 0 4px;
+}
+
+.tk-datagrid__detail-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--tk-radius-full);
+  background: transparent;
+  color: var(--tk-color-on-surface-variant);
+  cursor: pointer;
+}
+
+.tk-datagrid__detail-btn:hover {
+  background: color-mix(in srgb, var(--tk-color-on-surface) 8%, transparent);
+}
+
+.tk-datagrid__detail {
+  padding: 12px 20px 16px 56px;
+  border-bottom: 1px solid var(--tk-color-outline-variant);
+  background: var(--tk-color-surface-container-lowest);
+  font: var(--tk-type-body-small);
+}
+
+.tk-datagrid__colmenu-wrap {
+  position: relative;
+  flex: none;
+}
+
+.tk-datagrid__colmenu {
+  position: absolute;
+  top: calc(100% + 6px);
+  inset-inline-end: 0;
+  z-index: 10;
+  min-width: 210px;
+  max-height: 280px;
+  overflow-y: auto;
+  padding: 8px 12px;
+  border-radius: var(--tk-radius-md);
+  background: var(--tk-color-surface-container-high);
+  border: 1px solid var(--tk-color-outline-variant);
+  box-shadow: var(--tk-elevation-2);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.tk-datagrid__colmenu-item {
+  display: flex;
+  align-items: center;
+}
+
+.tk-datagrid__colmenu-actions {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 4px;
+  border-top: 1px solid var(--tk-color-outline-variant);
+}
+
+.tk-datagrid__scroll {
+  position: relative;
+  overflow: auto;
+  width: 100%;
+}
+
+.tk-datagrid__thead {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  background: var(--tk-color-surface-container);
+}
+
+.tk-datagrid__progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+}
+
+.tk-datagrid__tbody {
+  display: flex;
+  flex-direction: column;
+}
+
+.tk-datagrid__row {
+  display: grid;
+  align-items: center;
+  border-bottom: 1px solid var(--tk-color-outline-variant);
+  background: var(--tk-color-surface);
+  transition: background-color var(--tk-duration-short2) var(--tk-easing-standard);
+}
+
+.tk-datagrid__tbody .tk-datagrid__row:last-child {
+  border-bottom: 0;
+}
+
+.tk-datagrid__row--header {
+  min-height: 56px;
+  background: var(--tk-color-surface-container);
+  color: var(--tk-color-on-surface);
+  font: var(--tk-type-label-large);
+  font-weight: 600;
+}
+
+.tk-datagrid--dense .tk-datagrid__row--header {
+  min-height: 44px;
+}
+
+.tk-datagrid--striped .tk-datagrid__tbody .tk-datagrid__row:nth-child(even):not(.tk-datagrid__row--selected):not(.tk-datagrid__row--group):not(.tk-datagrid__row--summary) {
+  background: var(--tk-color-surface-container-lowest);
+}
+
+.tk-datagrid__tbody .tk-datagrid__row:not(.tk-datagrid__row--skeleton):not(.tk-datagrid__row--summary):hover {
+  background: color-mix(in srgb, var(--tk-color-on-surface) 5%, var(--tk-color-surface));
+}
+
+.tk-datagrid__row--selected {
+  background: color-mix(in srgb, var(--tk-color-secondary-container) 55%, var(--tk-color-surface));
+}
+
+.tk-datagrid__tbody .tk-datagrid__row--selected:hover {
+  background: color-mix(in srgb, var(--tk-color-secondary-container) 72%, var(--tk-color-surface));
+}
+
+.tk-datagrid__row--clickable {
+  cursor: pointer;
+}
+
+.tk-datagrid__row--group {
+  display: flex;
+  background: var(--tk-color-surface-container-low);
+  cursor: pointer;
+}
+
+.tk-datagrid__row--group-sticky {
+  position: sticky;
+  top: 56px;
+  z-index: 3;
+}
+
+.tk-datagrid--dense .tk-datagrid__row--group-sticky {
+  top: 44px;
+}
+
+.tk-datagrid__row--summary {
+  position: sticky;
+  bottom: 0;
+  z-index: 3;
+  background: var(--tk-color-surface-container);
+  font-weight: 600;
+  border-top: 1px solid var(--tk-color-outline-variant);
+}
+
+.tk-datagrid__group-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  height: 100%;
+  padding: 8px 16px;
+  border: 0;
+  background: none;
+  color: var(--tk-color-on-surface);
+  font: var(--tk-type-title-small);
+  text-align: start;
+  cursor: pointer;
+}
+
+.tk-datagrid__group-chevron {
+  flex: none;
+  color: var(--tk-color-on-surface-variant);
+  transition: transform var(--tk-duration-short4) var(--tk-easing-emphasized);
+}
+
+.tk-datagrid__group-chevron--open {
+  transform: rotate(90deg);
+}
+
+.tk-datagrid__group-title {
+  font-weight: 600;
+}
+
+.tk-datagrid__group-loading {
+  font: var(--tk-type-label-small);
+  color: var(--tk-color-primary);
+}
+
+.tk-datagrid__group-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: var(--tk-radius-full);
+  background: var(--tk-color-secondary-container);
+  color: var(--tk-color-on-secondary-container);
+  font: var(--tk-type-label-small);
+}
+
+.tk-datagrid__cell {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  height: 100%;
+  padding: 8px 16px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tk-datagrid--dense .tk-datagrid__cell {
+  padding: 4px 12px;
+}
+
+.tk-datagrid__cell--checkbox {
+  justify-content: center;
+  padding: 0 8px;
+}
+
+.tk-datagrid__cell--pinned-left,
+.tk-datagrid__cell--pinned-right {
+  position: sticky;
+  z-index: 2;
+  background: inherit;
+}
+
+.tk-datagrid__row--header .tk-datagrid__cell--pinned-left,
+.tk-datagrid__row--header .tk-datagrid__cell--pinned-right {
+  z-index: 3;
+}
+
+.tk-datagrid__cell--pinned-left {
+  box-shadow: inset -1px 0 0 var(--tk-color-outline-variant);
+}
+
+.tk-datagrid__cell--pinned-right {
+  box-shadow: inset 1px 0 0 var(--tk-color-outline-variant);
+}
+
+.tk-datagrid__cell--start {
+  justify-content: flex-start;
+  text-align: start;
+}
+
+.tk-datagrid__cell--center {
+  justify-content: center;
+  text-align: center;
+}
+
+.tk-datagrid__cell--end {
+  justify-content: flex-end;
+  text-align: end;
+}
+
+.tk-datagrid__cell--sortable {
+  cursor: pointer;
+  user-select: none;
+}
+
+.tk-datagrid__cell--sortable:hover {
+  background: color-mix(in srgb, var(--tk-color-on-surface) 6%, var(--tk-color-surface-container));
+}
+
+.tk-datagrid__header-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tk-datagrid__sort {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  flex: none;
+  opacity: 0;
+  color: var(--tk-color-on-surface-variant);
+  transition: opacity var(--tk-duration-short2) var(--tk-easing-standard);
+}
+
+.tk-datagrid__cell--sortable:hover .tk-datagrid__sort,
+.tk-datagrid__sort--active {
+  opacity: 1;
+}
+
+.tk-datagrid__sort--active {
+  color: var(--tk-color-primary);
+}
+
+.tk-datagrid__sort-order {
+  font: var(--tk-type-label-small);
+  font-weight: 700;
+}
+
+.tk-datagrid__resizer {
+  position: absolute;
+  top: 6px;
+  bottom: 6px;
+  inset-inline-end: 0;
+  width: 6px;
+  cursor: col-resize;
+  border-inline-end: 2px solid transparent;
+  transition: border-color var(--tk-duration-short2) var(--tk-easing-standard);
+}
+
+.tk-datagrid__resizer:hover {
+  border-inline-end-color: var(--tk-color-primary);
+}
+
+.tk-datagrid__state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 48px 24px;
+  text-align: center;
+  color: var(--tk-color-on-surface-variant);
+}
+
+.tk-datagrid__state--error {
+  color: var(--tk-color-error);
+}
+
+.tk-datagrid__state-title {
+  font: var(--tk-type-body-large);
+}
+
+.tk-datagrid__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 16px;
+  border-top: 1px solid var(--tk-color-outline-variant);
+  background: var(--tk-color-surface-container-low);
+  font: var(--tk-type-body-small);
+  color: var(--tk-color-on-surface-variant);
+}
+
+.tk-datagrid__selected-count {
+  font: var(--tk-type-label-medium);
+  color: var(--tk-color-primary);
+}
+
+.tk-datagrid__pagination {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-inline-start: auto;
+}
+
+.tk-datagrid__pagesize {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tk-datagrid__pagesize select {
+  padding: 4px 8px;
+  border: 1px solid var(--tk-color-outline-variant);
+  border-radius: var(--tk-radius-sm);
+  background: var(--tk-color-surface);
+  color: var(--tk-color-on-surface);
+  font: inherit;
+}
+
+.tk-datagrid__range {
+  font-variant-numeric: tabular-nums;
+}
+
+.tk-datagrid__page-btns {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.tk-datagrid__page-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--tk-radius-full);
+  background: transparent;
+  color: var(--tk-color-on-surface-variant);
+  cursor: pointer;
+}
+
+.tk-datagrid__page-btn:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--tk-color-on-surface) 8%, transparent);
+}
+
+.tk-datagrid__page-btn:disabled {
+  opacity: 0.38;
+  cursor: default;
+}

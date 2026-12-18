@@ -47,7 +47,7 @@ Tokens (colours, type scale, shape, elevation, motion, z-index, spacing) become 
 
 **Buttons & inputs:** Button, Input, Textarea, InputTags, Checkbox, Radio / RadioGroup, Rating, FileUpload, Calendar
 
-**Data display:** Avatar / AvatarGroup, Badge, Chip, Card, Divider, Skeleton, Panel, Accordion, Icon, Collapse
+**Data display:** Avatar / AvatarGroup, Badge, Chip, Card, DataGrid, Divider, Skeleton, Panel, Accordion, Icon, Collapse
 
 **Feedback:** Alert, Toast (`ToastProvider`, `useToast`), ProgressBar / ProgressCircle, Loader / Spinner
 

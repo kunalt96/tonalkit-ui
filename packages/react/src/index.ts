@@ -51,6 +51,27 @@ export { CommandPalette } from './components/CommandPalette/CommandPalette';
 export type { CommandPaletteProps, CommandItem } from './components/CommandPalette/CommandPalette';
 export { ContextMenu } from './components/ContextMenu/ContextMenu';
 export type { ContextMenuProps, ContextMenuItem } from './components/ContextMenu/ContextMenu';
+export { DataGrid } from './components/DataGrid/DataGrid';
+export type {
+  DataGridProps,
+  DataGridColumn,
+  DataGridCellContext,
+  DataGridSummaryContext,
+  DataGridSortItem,
+  DataGridSortDirection,
+  DataGridAlign,
+  DataGridPinSide,
+  DataGridAggregateFn,
+  DataGridRowId,
+  DataGridGroupBy,
+  DataGridGroupContext,
+  DataGridGroupNode,
+  DataGridQueryParams,
+  DataGridDataSource,
+  DataGridDataSourceResult,
+  DataGridDisplayRow,
+  DataGridSlots,
+} from './components/DataGrid/DataGrid';
 export { Dialog } from './components/Dialog/Dialog';
 export type { DialogProps } from './components/Dialog/Dialog';
 export { Divider } from './components/Divider/Divider';

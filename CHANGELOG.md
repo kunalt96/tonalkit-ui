@@ -22,3 +22,17 @@ Adding support for Tree and Rating component
 
 - **Docs**: Added examples for Tree and Rating component.
 - **Packages**: Adding support for Tree and Rating component in @tonalkit/react
+
+## 1.2.0
+
+Adding support for Command Palette
+
+- **Docs**: Added examples for Command Palette
+- **Packages**: Adding support for Command Palette in @tonalkit/react
+
+## 1.3.0
+
+Adding support for Data Table and Data Grid component
+
+- **Docs**: Added examples for Data Table and Data Grid
+- **Packages**: Adding support for Data Table and Data Grid in @tonalkit/react
