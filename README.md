@@ -1,17 +1,27 @@
-# TonalKit
+# TonalKit UI
 
-Material Design 3 React component library with a token-driven theme system, layout primitives, 30+ accessible components and three built-in themes (blue, pink, dark).
+Material Design 3 React component library with a token-driven theme system, layout primitives, 35+ accessible components, and an interactive documentation site.
 
-- 📚 **Docs:** deployed from `docs/` to GitHub Pages (see below)
-- 📦 **Package:** [`@kuntiwar/tonalkit`](packages/react) on npm
+[![npm version](https://img.shields.io/npm/v/%40kuntiwar%2Ftonalkit?color=0b6bcb)](https://www.npmjs.com/package/@kuntiwar/tonalkit)
+[![Docs](https://img.shields.io/badge/docs-GitHub%20Pages-0b6bcb)](https://kunalt96.github.io/tonalkit-ui/)
+[![CI](https://github.com/kunalt96/tonalkit-ui/actions/workflows/ci.yml/badge.svg)](https://github.com/kunalt96/tonalkit-ui/actions/workflows/ci.yml)
+[![license](https://img.shields.io/npm/l/%40kuntiwar%2Ftonalkit)](packages/react/LICENSE)
+
+- **Documentation:** [kunalt96.github.io/tonalkit-ui](https://kunalt96.github.io/tonalkit-ui/)
+- **npm Package:** [`@kuntiwar/tonalkit`](https://www.npmjs.com/package/@kuntiwar/tonalkit)
+- **Package README:** [`packages/react/README.md`](packages/react/README.md)
+
+---
+
+## Quick Start
 
 ```bash
 npm install @kuntiwar/tonalkit
 ```
 
 ```tsx
-import { ThemeProvider, Button } from '@kuntiwar/tonalkit';
 import '@kuntiwar/tonalkit/styles.css';
+import { ThemeProvider, Button } from '@kuntiwar/tonalkit';
 
 export default function App() {
   return (
@@ -22,49 +32,70 @@ export default function App() {
 }
 ```
 
-See [`packages/react/README.md`](packages/react/README.md) for the full API overview, or run the docs locally.
+---
 
-## Repository
+## Highlights
 
-| Path | What |
+- **Material Design 3** — Tonal surfaces, state layers, pill buttons, M3 type scale, and three built-in themes (`blue`, `pink`, `dark`).
+- **Zero runtime CSS-in-JS** — Styles live in `@layer tonalkit` so consumer CSS overrides cleanly without specificity battles.
+- **Rich Data & App Primitives** — `DataGrid` (virtualization, n-level grouping, `dataSource`, sorting, column resize/pinning/visibility, quick filter, CSV export), `CommandPalette`, `TreeView`, `Rating`, `Calendar`, `ContextMenu`, `Modal`, `Sidebar`, and more.
+- **Pure TypeScript Theme Entry** — `@kuntiwar/tonalkit/theme` has zero React or DOM dependencies, ready for SSR or shared React Native themes.
+
+---
+
+## Repository Structure
+
+| Path | Description |
 | --- | --- |
-| `packages/react` | The npm package `@kuntiwar/tonalkit` (React components, theme, CSS) |
-| `docs` | Documentation site (Vite + React), live editable examples |
-| `.github/workflows` | CI, GitHub Pages deploy, npm release |
+| [`packages/react`](packages/react) | The `@kuntiwar/tonalkit` npm package (React components, theme system, compiled CSS) |
+| [`docs`](docs) | Vite + React documentation site with live editable examples |
+| [`.github/workflows`](.github/workflows) | CI (`ci.yml`), GitHub Pages deploy (`docs.yml`), and OIDC npm release (`release.yml`) |
+| [`CHANGELOG.md`](CHANGELOG.md) | Release history |
 
-## Develop
+---
+
+## Local Development
+
+Requires **Node.js >= 18**.
 
 ```bash
-npm install
-npm run build        # builds packages/react/dist
-npm run dev:docs     # docs site at http://localhost:5173 (needs the build above)
-npm run verify       # typecheck + production build of everything
+npm install          # install workspace dependencies
+npm run build        # build packages/react/dist
+npm run dev:docs     # start docs site at http://localhost:5173 (run build first)
+npm run verify       # run typecheck + production build for library & docs
 ```
 
-## First release checklist (v1.0.0)
+---
 
-1. **Create the GitHub repository** and push this code to `main`.
-2. **Set your repo name** in the placeholders: `npm run set-repo -- <owner>/<repo>`, then commit.
-3. **Enable GitHub Pages:** *Settings → Pages → Source: GitHub Actions*. The *Docs* workflow then publishes the site to `https://<owner>.github.io/<repo>/` on every push to `main`.
-4. **Create an npm account** (with 2FA) and check the package name is free: `npm view @kuntiwar/tonalkit` should answer *404*. If it is taken, change `name` in `packages/react/package.json` and the `@kuntiwar/tonalkit` imports in `docs/` (or use a scope like `@your-scope/tonalkit`).
-5. **Create an npm token:** npmjs.com → *Access Tokens → Generate New Token → Granular*, permission *Read and write* for packages, and add it to the repo as the secret **`NPM_TOKEN`** (*Settings → Secrets and variables → Actions*).
-6. **Dry run locally:** `npm ci && npm run verify && npm pack -w @kuntiwar/tonalkit --dry-run`.
-7. **Tag and push:**
+## Releasing a New Version
+
+Publishing is automated via GitHub Actions ([`.github/workflows/release.yml`](.github/workflows/release.yml)) using **npm OIDC Trusted Publishing** (no static `NPM_TOKEN` needed):
+
+1. Add a `## x.y.z` section to [`CHANGELOG.md`](CHANGELOG.md).
+2. Bump the version in [`packages/react/package.json`](packages/react/package.json):
    ```bash
-   git tag v1.0.0
-   git push origin v1.0.0
+   npm version patch -w @kuntiwar/tonalkit --no-git-tag-version
    ```
-   The *Release* workflow checks the tag matches the package version, runs the full verification, publishes to npm and creates the GitHub release from `CHANGELOG.md`.
-8. **Check:** `npm view @kuntiwar/tonalkit version`, then install it in a fresh app.
+3. Verify locally:
+   ```bash
+   npm run verify
+   ```
+4. Commit and push to `main`:
+   ```bash
+   git add -A
+   git commit -m "chore: release vx.y.z"
+   git push origin main
+   ```
+5. Tag and push the tag to trigger the release workflow:
+   ```bash
+   git tag vx.y.z
+   git push origin vx.y.z
+   ```
 
-For later versions: bump `version` in `packages/react/package.json`, add a `## x.y.z` section to `CHANGELOG.md`, commit, tag `vx.y.z`, push the tag.
+The `Release` workflow verifies the tag matches `packages/react/package.json`, runs `npm run verify`, publishes `@kuntiwar/tonalkit` to npm with provenance, and creates a GitHub Release from `CHANGELOG.md`.
 
-Manual publish (without CI): `npm login && npm run build && npm publish -w @kuntiwar/tonalkit --access public`.
-
-## React Native
-
-The `@kuntiwar/tonalkit/theme` entry is plain TypeScript (no React, no DOM) and exposes the same tokens, `createTheme` and built-in themes. A future `@kuntiwar/tonalkit-native` package can render native components from those tokens, so web and native share one theme.
+---
 
 ## License
 
-MIT
+[MIT](packages/react/LICENSE)
