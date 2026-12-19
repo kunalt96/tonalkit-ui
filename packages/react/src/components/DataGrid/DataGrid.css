@@ -496,3 +496,17 @@
   opacity: 0.38;
   cursor: default;
 }
+
+.tk-datagrid__group-error {
+  font: var(--tk-type-label-small);
+  color: var(--tk-color-error);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tk-datagrid__row,
+  .tk-datagrid__group-chevron,
+  .tk-datagrid__sort,
+  .tk-datagrid__resizer {
+    transition: none;
+  }
+}

@@ -543,8 +543,14 @@ function DataGridInner<T = Record<string, unknown>>(
   const [dsError, setDsError] = useState<ReactNode | false>(false);
   const [dsGroupCache, setDsGroupCache] = useState<Record<string, DataGridDataSourceResult<T>>>({});
   const [dsGroupLoading, setDsGroupLoading] = useState<Record<string, boolean>>({});
+  const [dsGroupError, setDsGroupError] = useState<Record<string, string>>({});
   const [dsRetryTick, setDsRetryTick] = useState(0);
   const reqSeqRef = useRef(0);
+
+  const columnWidthsRef = useRef(columnWidths);
+  columnWidthsRef.current = columnWidths;
+  const resizeCleanupRef = useRef<(() => void) | null>(null);
+  useEffect(() => () => { resizeCleanupRef.current?.(); }, []);
 
   const dataSourceRef = useRef(dataSource);
   dataSourceRef.current = dataSource;
@@ -595,13 +601,23 @@ function DataGridInner<T = Record<string, unknown>>(
 
       if (willExpand && isLazyServerGrouping && dataSourceRef.current?.fetchGroupChildren && !dsGroupCache[pathKey] && !dsGroupLoading[pathKey]) {
         setDsGroupLoading((prev) => ({ ...prev, [pathKey]: true }));
+        setDsGroupError((prev) => {
+          if (!(pathKey in prev)) return prev;
+          const next = { ...prev };
+          delete next[pathKey];
+          return next;
+        });
         dataSourceRef.current
           .fetchGroupChildren({ page, pageSize, sortModel, groupPath })
           .then((res) => {
             setDsGroupCache((prev) => ({ ...prev, [pathKey]: res }));
             setDsGroupLoading((prev) => ({ ...prev, [pathKey]: false }));
           })
-          .catch(() => {
+          .catch((err: unknown) => {
+            setDsGroupError((prev) => ({
+              ...prev,
+              [pathKey]: err instanceof Error ? err.message : 'Failed to load group',
+            }));
             setDsGroupLoading((prev) => ({ ...prev, [pathKey]: false }));
           });
       }
@@ -856,6 +872,19 @@ function DataGridInner<T = Record<string, unknown>>(
   const [scrollTop, setScrollTop] = useState(0);
   const [viewportHeight, setViewportHeight] = useState(400);
 
+  useEffect(() => {
+    if (!virtualized || !scrollRef.current) return;
+    const el = scrollRef.current;
+    const measure = () => {
+      if (el.clientHeight > 0) setViewportHeight(el.clientHeight);
+    };
+    measure();
+    if (typeof ResizeObserver === 'undefined') return;
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [virtualized, height, maxHeight]);
+
   const handleScroll = (e: UIEvent<HTMLDivElement>) => {
     const el = e.currentTarget;
     if (virtualized) {
@@ -877,12 +906,12 @@ function DataGridInner<T = Record<string, unknown>>(
     }
   };
 
-  const { visibleRows, topSpacer, bottomSpacer } = useMemo(() => {
+  const { visibleRows, topSpacer, bottomSpacer, visibleStartIndex } = useMemo(() => {
     if (!virtualized) {
-      return { visibleRows: pagedRows, topSpacer: 0, bottomSpacer: 0 };
+      return { visibleRows: pagedRows, topSpacer: 0, bottomSpacer: 0, visibleStartIndex: 0 };
     }
     const count = pagedRows.length;
-    if (count === 0) return { visibleRows: [], topSpacer: 0, bottomSpacer: 0 };
+    if (count === 0) return { visibleRows: [], topSpacer: 0, bottomSpacer: 0, visibleStartIndex: 0 };
 
     if (estimateRowHeight) {
       let offset = 0;
@@ -907,6 +936,7 @@ function DataGridInner<T = Record<string, unknown>>(
         visibleRows: pagedRows.slice(s, e),
         topSpacer: top,
         bottomSpacer: Math.max(0, total - top - renderedHeight),
+        visibleStartIndex: s,
       };
     }
 
@@ -917,6 +947,7 @@ function DataGridInner<T = Record<string, unknown>>(
       visibleRows: pagedRows.slice(startIdx, endIdx),
       topSpacer: startIdx * rowHeight,
       bottomSpacer: Math.max(0, (count - endIdx) * rowHeight),
+      visibleStartIndex: startIdx,
     };
   }, [virtualized, pagedRows, scrollTop, viewportHeight, rowHeight, overscan, estimateRowHeight]);
 
@@ -983,8 +1014,9 @@ function DataGridInner<T = Record<string, unknown>>(
   const startColumnResize = (e: MouseEvent<HTMLSpanElement>, col: DataGridColumn<T>) => {
     e.stopPropagation();
     e.preventDefault();
+    resizeCleanupRef.current?.();
     const headerCell = e.currentTarget.parentElement;
-    const startWidth = headerCell ? headerCell.getBoundingClientRect().width : resolveNumericWidth(col, columnWidths[col.id]);
+    const startWidth = headerCell ? headerCell.getBoundingClientRect().width : resolveNumericWidth(col, columnWidthsRef.current[col.id]);
     const startX = e.clientX;
     const minW = typeof col.minWidth === 'number' ? col.minWidth : 60;
     const maxW = typeof col.maxWidth === 'number' ? col.maxWidth : 800;
@@ -992,14 +1024,16 @@ function DataGridInner<T = Record<string, unknown>>(
     const onMove = (moveEvent: globalThis.MouseEvent) => {
       const delta = moveEvent.clientX - startX;
       const nextWidth = Math.min(maxW, Math.max(minW, Math.round(startWidth + delta)));
-      setColumnWidths({ ...columnWidths, [col.id]: nextWidth });
+      setColumnWidths({ ...columnWidthsRef.current, [col.id]: nextWidth });
     };
-    const onUp = () => {
+    const cleanup = () => {
       document.removeEventListener('mousemove', onMove);
-      document.removeEventListener('mouseup', onUp);
+      document.removeEventListener('mouseup', cleanup);
+      if (resizeCleanupRef.current === cleanup) resizeCleanupRef.current = null;
     };
+    resizeCleanupRef.current = cleanup;
     document.addEventListener('mousemove', onMove);
-    document.addEventListener('mouseup', onUp);
+    document.addEventListener('mouseup', cleanup);
   };
 
   const gridTemplate = useMemo(
@@ -1147,6 +1181,7 @@ function DataGridInner<T = Record<string, unknown>>(
         role="grid"
         aria-label={ariaLabel}
         aria-rowcount={totalCount}
+        aria-colcount={visibleColumns.length + (hasSelection ? 1 : 0) + (hasDetail ? 1 : 0)}
         aria-busy={loading || undefined}
         className="tk-datagrid__scroll"
         style={{ height: toCssSize(height), maxHeight: toCssSize(maxHeight) } as CSSProperties}
@@ -1298,17 +1333,21 @@ function DataGridInner<T = Record<string, unknown>>(
           ) : (
             <>
               {topSpacer > 0 ? <div style={{ height: `${topSpacer}px` }} aria-hidden="true" /> : null}
-              {visibleRows.map((item) => {
+              {visibleRows.map((item, visibleIdx) => {
+                const ariaRowIndex = (showPagination && paginationMode === 'client' ? (safePage - 1) * pageSize : 0) + visibleStartIndex + visibleIdx + 1;
                 if (item.type === 'group') {
                   const groupSlot = renderGroupHeader ?? slots?.groupHeader;
+                  const pathKey = item.groupPath.join('/');
+                  const groupErr = dsGroupError[pathKey];
                   return (
                     <div
                       key={item.key}
                       role="row"
+                      aria-rowindex={ariaRowIndex}
                       aria-expanded={item.expanded}
                       className={cx('tk-datagrid__row tk-datagrid__row--group', stickyGroupHeaders && 'tk-datagrid__row--group-sticky')}
                       style={{ minHeight: `${rowHeight}px` }}
-                      onClick={() => toggleGroup(item.groupPath.join('/'), item.groupPath, allGroupKeys)}
+                      onClick={() => toggleGroup(pathKey, item.groupPath, allGroupKeys)}
                     >
                       <button
                         type="button"
@@ -1336,6 +1375,8 @@ function DataGridInner<T = Record<string, unknown>>(
                             <span className="tk-datagrid__group-title">{item.groupKey}</span>
                             {item.loading ? (
                               <span className="tk-datagrid__group-loading">Loading…</span>
+                            ) : groupErr ? (
+                              <span className="tk-datagrid__group-error">{groupErr} — click to retry</span>
                             ) : (
                               <span className="tk-datagrid__group-count">{item.count}</span>
                             )}
@@ -1353,6 +1394,7 @@ function DataGridInner<T = Record<string, unknown>>(
                   <div key={String(item.key)} className="tk-datagrid__row-wrap">
                     <div
                       role="row"
+                      aria-rowindex={ariaRowIndex}
                       aria-selected={hasSelection ? isSelected : undefined}
                       aria-expanded={hasDetail ? isDetailOpen : undefined}
                       className={cx(
@@ -1453,7 +1495,7 @@ function DataGridInner<T = Record<string, unknown>>(
           )}
 
           {/* Summary / Aggregation Footer Row */}
-          {showSummaryFooter && !showInitialSkeleton && !showError && rows.length > 0 ? (
+          {showSummaryFooter && !showInitialSkeleton && !showError && sortedRows.length > 0 ? (
             slots?.summaryRow ?? (
               <div
                 role="row"
@@ -1467,7 +1509,7 @@ function DataGridInner<T = Record<string, unknown>>(
                   <div className="tk-datagrid__cell tk-datagrid__cell--checkbox tk-datagrid__cell--pinned-left" style={{ left: hasDetail ? 40 : 0 }} />
                 ) : null}
                 {visibleColumns.map((col, colIdx) => {
-                  const aggVal = computeAggregate(rows, col);
+                  const aggVal = computeAggregate(sortedRows, col);
                   const pinStyle: CSSProperties | undefined =
                     col.pinned === 'left'
                       ? { left: `${pinnedOffsets.leftOffsets[col.id]}px` }
@@ -1488,7 +1530,7 @@ function DataGridInner<T = Record<string, unknown>>(
                     >
                       {col.aggregate
                         ? col.renderSummary
-                          ? col.renderSummary({ value: aggVal, rows, column: col })
+                          ? col.renderSummary({ value: aggVal, rows: sortedRows, column: col })
                           : (aggVal as ReactNode)
                         : colIdx === 0
                           ? summaryLabel
