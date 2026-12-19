@@ -38,7 +38,7 @@ export default function App() {
 
 - **Material Design 3** — Tonal surfaces, state layers, pill buttons, M3 type scale, and three built-in themes (`blue`, `pink`, `dark`).
 - **Zero runtime CSS-in-JS** — Styles live in `@layer tonalkit` so consumer CSS overrides cleanly without specificity battles.
-- **Rich Data & App Primitives** — `DataGrid` (virtualization, n-level grouping, `dataSource`, sorting, column resize/pinning/visibility, quick filter, CSV export), `CommandPalette`, `TreeView`, `Rating`, `Calendar`, `ContextMenu`, `Modal`, `Sidebar`, and more.
+- **Rich Data & App Primitives** — `DataGrid` *(BETA)* (virtualization, n-level grouping, `dataSource`, sorting, column resize/pinning/visibility, quick filter, CSV export), `Filter` *(BETA)* (`useFilterEngine` headless hook + sidebar UI), `ChatBot` *(BETA)* (AI streaming & non-AI support flows), `CommandPalette`, `TreeView`, `Rating`, `Calendar`, `ContextMenu`, `Modal`, `Sidebar`, and more.
 - **Pure TypeScript Theme Entry** — `@kuntiwar/tonalkit/theme` has zero React or DOM dependencies, ready for SSR or shared React Native themes.
 
 ---

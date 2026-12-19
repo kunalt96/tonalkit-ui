@@ -16,7 +16,7 @@ Material Design 3 for React — a token-driven theme system, layout primitives, 
 
 - **Material Design 3 faithful** — Tonal surface containers, state layers, pill buttons, and the 15-role M3 type scale.
 - **Zero runtime CSS-in-JS** — Ships a single CSS file wrapped in `@layer tonalkit`, so your own styles always win without specificity fights.
-- **35+ production components** — Including `DataGrid` (virtualization, n-level grouping, `dataSource`, sorting, pinning, CSV export), `CommandPalette`, `TreeView`, `Rating`, `Calendar`, and `ContextMenu`.
+- **35+ production components** — Including `DataGrid` *(BETA)* (virtualization, n-level grouping, `dataSource`, sorting, pinning, CSV export), `ChatBot` *(BETA)*, `CommandPalette`, `TreeView`, `Rating`, `Calendar`, and `ContextMenu`.
 - **Tree-shakeable & typed** — ESM + CJS builds with full `.d.ts` declarations, `ref` forwarding, and native HTML attribute pass-through.
 - **SSR & Next.js App Router ready** — Marked `"use client"` with inline CSS variables on `ThemeProvider` for zero flash of unstyled content.
 
@@ -128,11 +128,11 @@ import { createTheme, blueTheme, themeToCss } from '@kuntiwar/tonalkit/theme';
 | Category | Components & Hooks |
 | --- | --- |
 | **Layout** | `Container`, `Grid`, `Col`, `Stack`, `useBreakpoint`, `useBreakpointUp`, `useMediaQuery` |
-| **Buttons & Inputs** | `Button`, `Input`, `Textarea`, `InputTags`, `Checkbox`, `Radio`, `RadioGroup`, `Rating`, `FileUpload`, `Calendar` |
-| **Data Display** | `DataGrid`, `Avatar`, `AvatarGroup`, `Badge`, `Chip`, `Card`, `Divider`, `Skeleton`, `Panel`, `Accordion`, `Icon`, `Collapse` |
+| **Buttons & Inputs** | `Button`, `Input`, `Textarea`, `InputTags`, `Checkbox`, `Radio`, `RadioGroup`, `Rating`, `Filter` *(BETA)*, `useFilterEngine` *(BETA)*, `FileUpload`, `Calendar` |
+| **Data Display** | `DataGrid` *(BETA)*, `Avatar`, `AvatarGroup`, `Badge`, `Chip`, `Card`, `Divider`, `Skeleton`, `Panel`, `Accordion`, `Icon`, `Collapse` |
 | **Feedback** | `Alert`, `ToastProvider`, `useToast`, `ProgressBar`, `ProgressCircle`, `Loader`, `Spinner` |
 | **Navigation** | `Tabs`, `Breadcrumb`, `Pagination`, `usePagination`, `Stepper`, `Navbar`, `Sidebar`, `TreeView` |
-| **Surfaces & Overlays** | `Modal`, `Dialog`, `CommandPalette`, `Tooltip`, `Popover`, `ContextMenu` |
+| **Surfaces & Overlays** | `Modal`, `Dialog`, `CommandPalette`, `ChatBot` *(BETA)*, `Tooltip`, `Popover`, `ContextMenu` |
 
 See the **[interactive documentation](https://kunalt96.github.io/tonalkit-ui/)** for live editable examples, API tables, and accessibility guidelines.
 

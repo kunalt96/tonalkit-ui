@@ -547,4 +547,134 @@ export const inputPages: DocPage[] = [
       'Read-only mode renders as `role="img"` with an `aria-label` summarising the score.',
     ],
   },
+  {
+    slug: 'filter',
+    title: 'Filter (BETA)',
+    group: 'Buttons & Inputs',
+    description: 'Generic client/server filter component powered by the headless `useFilterEngine` hook. Reuses TonalKit `Sidebar`, `Button` (with count badge), `Chip`, `RadioGroup`/`Radio`, and `Checkbox`.',
+    imports: ['Filter', 'useFilterEngine'],
+    notes: [
+      '**BETA (V1):** Client-side filtering is active out of the box. In `mode="server"`, the hook/component skips local filtering and returns applied filter state so you can fetch from your API.',
+      'Combining `SINGLE_SELECT` and `MULTI_SELECT` fields applies **AND** logic across fields and **OR** logic within a multi-select field.',
+      'Use `useFilterEngine` directly when you only want the filtering and draft/applied state logic without the sidebar UI.',
+    ],
+    examples: [
+      { title: 'Sidebar UI with chips and live results', description: 'Click **Filters** to open the drawer with `Radio` (`SINGLE_SELECT`) and `Checkbox` (`MULTI_SELECT`) controls. Draft changes apply only when clicking **Apply**.', layout: 'block', code: `() => {
+  const items = [
+    { id: 1, name: 'DataGrid', category: 'Display', status: 'beta' },
+    { id: 2, name: 'ChatBot', category: 'Overlays', status: 'beta' },
+    { id: 3, name: 'Button', category: 'Inputs', status: 'stable' },
+    { id: 4, name: 'Rating', category: 'Inputs', status: 'stable' },
+    { id: 5, name: 'TreeView', category: 'Navigation', status: 'stable' },
+  ];
+  const filters = [
+    {
+      field: 'status',
+      label: 'Release status',
+      type: 'SINGLE_SELECT',
+      options: [
+        { value: 'stable', label: 'Stable' },
+        { value: 'beta', label: 'Beta' },
+      ],
+    },
+    {
+      field: 'category',
+      label: 'Category',
+      type: 'MULTI_SELECT',
+      options: [
+        { value: 'Inputs', label: 'Inputs' },
+        { value: 'Display', label: 'Display' },
+        { value: 'Navigation', label: 'Navigation' },
+        { value: 'Overlays', label: 'Overlays' },
+      ],
+    },
+  ];
+  return (
+    <Filter filters={filters} data={items}>
+      {({ filteredData, totalAppliedCount }) => (
+        <Stack spacing={2}>
+          <span style={{ font: 'var(--tk-type-body-small)', color: 'var(--tk-color-on-surface-variant)' }}>
+            Showing {filteredData.length} of {items.length} ({totalAppliedCount} active)
+          </span>
+          <Stack direction="row" spacing={2} wrap>
+            {filteredData.map((it) => (
+              <Chip key={it.id} variant="assist" size="sm">{it.name} · {it.status}</Chip>
+            ))}
+          </Stack>
+        </Stack>
+      )}
+    </Filter>
+  );
+}` },
+      { title: 'Headless useFilterEngine hook', description: 'Use `useFilterEngine` directly to build your own inline controls with draft/applied state.', layout: 'block', code: `() => {
+  const data = [
+    { id: 1, title: 'Design tokens', team: 'Core' },
+    { id: 2, title: 'Docs site', team: 'DX' },
+    { id: 3, title: 'Filter hook', team: 'Core' },
+  ];
+  const filters = [
+    { field: 'team', label: 'Team', type: 'SINGLE_SELECT', options: [{ value: 'Core', label: 'Core' }, { value: 'DX', label: 'DX' }] },
+  ];
+  const engine = useFilterEngine({ filters, data });
+  return (
+    <Stack spacing={2}>
+      <Stack direction="row" spacing={2} wrap>
+        <Button size="sm" variant={engine.draftFilters.team === 'Core' ? 'filled' : 'outlined'} onClick={() => engine.toggleDraftOption('team', 'Core')}>Core</Button>
+        <Button size="sm" variant={engine.draftFilters.team === 'DX' ? 'filled' : 'outlined'} onClick={() => engine.toggleDraftOption('team', 'DX')}>DX</Button>
+        <Button size="sm" variant="tonal" onClick={() => engine.applyFilters()}>Apply ({engine.draftCount})</Button>
+        <Button size="sm" variant="text" onClick={() => engine.clearAll()}>Clear</Button>
+      </Stack>
+      <span style={{ font: 'var(--tk-type-body-small)' }}>
+        Results: {engine.filteredData.map((d) => d.title).join(', ') || 'None'}
+      </span>
+    </Stack>
+  );
+}` },
+      { title: 'Configurable labels and actions', layout: 'block', code: `() => {
+  const data = [{ id: 1, env: 'prod', name: 'API' }, { id: 2, env: 'staging', name: 'Worker' }];
+  const filters = [
+    { field: 'env', label: 'Environment', type: 'SINGLE_SELECT', options: [{ value: 'prod', label: 'Production' }, { value: 'staging', label: 'Staging' }] },
+  ];
+  return (
+    <Filter
+      filters={filters}
+      data={data}
+      buttonLabel="Refine results"
+      title="Refine"
+      clearAllLabel="Reset"
+      applyLabel="Show results"
+      showCloseButton={false}
+    />
+  );
+}` },
+    ],
+    api: [
+      { name: 'Filter<T>', description: 'Also accepts all native HTML attributes of the wrapper element, and forwards `ref`.', props: [
+        p('filters', 'FilterDefinition<T>[]', undefined, 'Filter attributes (`field`, `label`, `type`, `options`, optional `getValue`).', true),
+        p('data', 'T[]', '[]', 'Input dataset for `client` mode.'),
+        p('mode', "'client' | 'server'", "'client'", 'Local client filtering or server-managed state.'),
+        p('value / defaultValue / onChange', 'FilterState', '{}', 'Controlled or initial applied filters.'),
+        p('onApply / onClear', '(result: FilterApplyResult<T>) => void / () => void', undefined, 'Callbacks fired on Apply and Clear All.'),
+        p('buttonLabel / title', 'ReactNode', "'Filters'", 'Trigger button label and sidebar drawer heading.'),
+        p('showClearAll / clearAllLabel', 'boolean / ReactNode', "true / 'Clear all'", 'Top-right Clear All button config.'),
+        p('showCloseButton / closeLabel', 'boolean / ReactNode', "true / 'Close'", 'Bottom-left Close button config.'),
+        p('applyLabel', 'ReactNode', "'Apply'", 'Bottom-right Apply button label.'),
+        p('showChips / formatChipLabel', 'boolean / fn', 'true', 'Active filter chip display and formatting.'),
+        p('open / defaultOpen / onOpenChange', 'boolean', 'false', 'Sidebar drawer open state.'),
+        p('sidebarWidth', 'number', '320', 'Drawer width in px.'),
+        p('children', '(result) => ReactNode', undefined, 'Optional render prop receiving `filteredData`, `totalAppliedCount`, `appliedFilters`, `activeChips`, `clearAll`.'),
+      ] },
+      { name: 'useFilterEngine<T>', description: 'Headless core hook returning `{ filteredData, appliedFilters, draftFilters, totalAppliedCount, draftCount, activeChips, hasPendingChanges, setDraftValue, toggleDraftOption, applyFilters, resetDraft, clearDraft, clearAll, removeFilter }`.', props: [
+        p('filters', 'FilterDefinition<T>[]', undefined, 'Filter attribute definitions.', true),
+        p('data', 'T[]', '[]', 'Input dataset (ignored for filtering in `server` mode).'),
+        p('mode', "'client' | 'server'", "'client'", 'Filtering mode.'),
+        p('value / defaultValue / onChange', 'FilterState', '{}', 'Applied filter state.'),
+        p('onApply / onClear', 'function', undefined, 'Callbacks fired when applying or clearing.'),
+      ] },
+    ],
+    accessibility: [
+      'Reuses TonalKit `Sidebar` (modal drawer with focus trap and Escape to close), `RadioGroup`/`Radio` for single-select, and `Checkbox` for multi-select.',
+      'Active filter chips are removable via click or keyboard (`Delete`/`Backspace`).',
+    ],
+  },
 ];

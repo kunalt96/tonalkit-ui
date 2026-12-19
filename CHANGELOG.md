@@ -2,9 +2,28 @@
 
 All notable changes to `@kuntiwar/tonalkit` and the documentation site are documented in this file.
 
+## 1.4.0
+
+Added **ChatBot (BETA)** and **Filter (BETA)** with the headless **`useFilterEngine` (BETA)** hook, plus **DataGrid** stability and accessibility improvements.
+
+> **Note:** `ChatBot`, `Filter`, and `useFilterEngine` are currently in **BETA**. Stable versions with finalized APIs will be coming soon.
+
+- **ChatBot (BETA) (`@kuntiwar/tonalkit`)**:
+  - Generic, transport-agnostic chat interface reusing TonalKit `Avatar`, `Button`, `Chip`, `Alert`, `Tooltip`, `Icon`, and `ProgressBar` (no bundled socket/HTTP library — plug in REST `fetch`, SSE streaming, native `WebSocket`, `socket.io-client`, or non-AI bot logic).
+  - Supports AI streaming (`appendChunk` + `AbortSignal` Stop), copy, regenerate, thumbs-up/down feedback, starter prompt chips, file attachments, quick-reply action chips, typing indicator, auto-scroll with jump-to-latest button, and inline or floating widget modes.
+  - All native `<button>` elements replaced with TonalKit `<Button iconOnly>`, plus IME composition guard on `Enter` and stream abort on clear.
+- **Filter (BETA) & `useFilterEngine` (BETA) (`@kuntiwar/tonalkit`)**:
+  - Headless `useFilterEngine` hook managing draft vs. applied state for `SINGLE_SELECT` and `MULTI_SELECT` filters (`AND` across fields, `OR` within multi-select fields) with `client` and `server` modes.
+  - `Filter` UI component reusing `Sidebar` (temporary drawer), `Button` (with count `badge`), removable `Chip`s, `RadioGroup`/`Radio` for single-select, and `Checkbox` for multi-select, with configurable **Clear all** (top right), **Close** (bottom left), and **Apply** (bottom right) buttons.
+- **DataGrid (`@kuntiwar/tonalkit`)**:
+  - Fixed virtualized `viewportHeight` measurement using `ResizeObserver` on mount.
+  - Fixed stale `columnWidths` closure and added unmount cleanup for column resize listeners.
+  - Updated `showSummaryFooter` to aggregate filtered rows (`sortedRows`), added inline retry error state for lazy group loading (`dsGroupError`), added `aria-colcount` / 1-based `aria-rowindex`, and added `prefers-reduced-motion: reduce`.
+- **Icon (`@kuntiwar/tonalkit`)**: Added built-in `send` and `refresh` icons.
+- **Docs & README**: Added `ChatBot (BETA)` and `Filter (BETA)` documentation pages with live examples, marked `DataGrid`, `ChatBot`, and `Filter` as **BETA** in READMEs and docs, and added `.agents/skills/` (`review-code`, `update-supporting-docs`, `verify-component`).
 ## 1.3.0
 
-Material Design 3 **DataGrid** component, documentation, and README overhaul.
+Material Design 3 **DataGrid** BETA component, documentation, and README overhaul.
 
 - **DataGrid (`@kuntiwar/tonalkit`)**:
   - Typed column definitions (`DataGridColumn<T>`), custom cell/header/group/summary slots (`DataGridSlots<T>`), and client or server-side modes.

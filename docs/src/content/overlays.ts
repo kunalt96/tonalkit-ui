@@ -436,4 +436,132 @@ export const overlayPages: DocPage[] = [
       'Keyboard navigation: `ArrowDown` / `ArrowUp` move selection, `Home` / `End` jump to ends, `Enter` executes or drills down, `Backspace` (when empty) goes back, and `Escape` goes back or closes.',
     ],
   },
+  {
+    slug: 'chat-bot',
+    title: 'ChatBot (BETA)',
+    group: 'Surfaces & Overlays',
+    description: 'Generic, transport-agnostic chat interface built with TonalKit components (`Avatar`, `Button`, `Chip`, `Alert`, `Tooltip`, `ProgressBar`). Works for AI streaming assistants and non-AI live support/workflow chats.',
+    imports: ['ChatBot'],
+    notes: [
+      '**BETA:** APIs and behavior are actively evolving and may change in upcoming minor releases.',
+      'No socket or HTTP library is bundled (`socket.io-client` is intentionally excluded to keep the bundle small and vendor-neutral).',
+      'Plug in REST `fetch`, SSE streaming (`appendChunk`), native `WebSocket`, or `socket.io-client` via `onSend` and controlled `messages`.',
+      'Supports `AbortSignal` (`signal`) so clicking **Stop** cancels in-flight streams cleanly.',
+    ],
+    examples: [
+      { title: 'AI streaming assistant (with stop, copy, regenerate & feedback)', layout: 'block', code: `() => {
+  const toast = useToast();
+  const [messages, setMessages] = useState([]);
+  const handleSend = async ({ text, signal, appendChunk }) => {
+    const reply = 'You asked: "' + text + '". Here is a streamed response powered by TonalKit ChatBot — click Stop anytime, copy this message, or leave feedback below.';
+    for (const word of reply.split(' ')) {
+      if (signal.aborted) return;
+      appendChunk(word + ' ');
+      await new Promise((r) => setTimeout(r, 60));
+    }
+  };
+  return (
+    <ChatBot
+      title="TonalKit AI"
+      subtitle="Streaming assistant"
+      status="online"
+      messages={messages}
+      onMessagesChange={setMessages}
+      onSend={handleSend}
+      onClear={() => setMessages([])}
+      onRegenerate={() => toast.info('Regenerating response…')}
+      onFeedback={(_, fb) => toast.success(fb ? 'Feedback saved: ' + fb : 'Feedback cleared')}
+      suggestions={['Explain M3 tokens', 'How do I theme DataGrid?', 'Show streaming demo']}
+      allowAttachments
+      height={440}
+    />
+  );
+}` },
+      { title: 'Non-AI support chat (quick replies & typing indicator)', layout: 'block', code: `() => {
+  const [messages, setMessages] = useState([
+    { id: 'sys-1', role: 'system', content: 'Connected to Support Desk' },
+    {
+      id: 'a-1',
+      role: 'assistant',
+      senderName: 'Support Agent',
+      content: 'Hi! Pick a topic below or type your question.',
+      timestamp: new Date(),
+      actions: [
+        { id: 'act-1', label: 'Billing help', value: 'I need help with billing' },
+        { id: 'act-2', label: 'Track order', value: 'Where is my order?' },
+      ],
+    },
+  ]);
+  const handleSend = async ({ text }) => {
+    await new Promise((r) => setTimeout(r, 600));
+    return {
+      id: 'bot-' + Date.now(),
+      role: 'assistant',
+      senderName: 'Support Agent',
+      content: 'Thanks! We created a ticket for: "' + text + '".',
+      timestamp: new Date(),
+    };
+  };
+  return (
+    <ChatBot
+      title="Support Desk"
+      subtitle="Typical reply: 2 min"
+      status="online"
+      messages={messages}
+      onMessagesChange={setMessages}
+      onSend={handleSend}
+      onClear={() => setMessages([])}
+      showMessageActions={false}
+      typingText="Agent is typing…"
+      height={420}
+    />
+  );
+}` },
+      { title: 'Floating widget mode', description: 'Use `variant="floating"` to render a bottom-right launcher button that toggles the chat panel.', code: `() => {
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <Button variant="tonal" onClick={() => setOpen(!open)}>{open ? 'Hide' : 'Show'} Floating Chat</Button>
+      <ChatBot
+        variant="floating"
+        open={open}
+        onOpenChange={setOpen}
+        title="Quick Help"
+        subtitle="Online"
+        suggestions={['Getting started', 'Report a bug']}
+        onSend={async ({ text }) => 'Received: ' + text}
+      />
+    </>
+  );
+}` },
+    ],
+    api: [
+      { name: 'ChatBot<T>', description: htmlNote, props: [
+        p('messages / defaultMessages / onMessagesChange', 'ChatMessage<T>[]', '[]', 'Controlled or initial message list.'),
+        p('onSend', '(ctx: ChatSendContext) => Promise<void | string | ChatMessage<T>>', undefined, 'Transport-agnostic send handler (`text`, `attachments`, `signal`, `appendChunk`).'),
+        p('onStop / onRetry / onRegenerate', 'function', undefined, 'Streaming stop, error retry, and regenerate handlers.'),
+        p('onFeedback / onActionClick / onClear', 'function', undefined, 'Thumbs up/down feedback, quick-reply chip click, and clear history handlers.'),
+        p('title / subtitle / headerActions', 'ReactNode', "'Chat'", 'Header content and custom controls.'),
+        p('avatar / userAvatar / status', 'ReactNode / \'online\' | \'offline\' | \'connecting\'', "'online'", 'Avatars and presence/connection state.'),
+        p('suggestions', 'string[]', undefined, 'Starter prompt chips shown in the welcome view.'),
+        p('typing / typingText', 'boolean / string', 'false / \'Thinking…\'', 'External typing indicator (e.g. from WebSocket / Socket.IO).'),
+        p('allowAttachments / accept', 'boolean / string', 'false', 'Enable file attachments with removable `Chip` previews.'),
+        p('showTimestamps / showMessageActions', 'boolean', 'true', 'Toggle timestamps and copy/regenerate/feedback buttons.'),
+        p('variant / open / defaultOpen / onOpenChange', '\'inline\' | \'floating\' / boolean', '\'inline\' / false', 'Inline panel or collapsible bottom-right floating widget.'),
+        p('error / disabled / height / maxLength', 'ReactNode / boolean / number | string / number', '560', 'Error banner, disabled state, panel height, and character limit.'),
+        p('renderMessage', '(message: ChatMessage<T>) => ReactNode', undefined, 'Custom renderer for message body content.'),
+      ] },
+      { name: 'ChatMessage<T>', props: [
+        p('id / role / content', 'string / \'user\' | \'assistant\' | \'system\' / ReactNode', undefined, 'Core message fields.', true),
+        p('timestamp / senderName / avatar', 'Date | string | number / string / ReactNode', undefined, 'Optional metadata.'),
+        p('status / feedback', '\'sending\' | \'sent\' | \'streaming\' | \'error\' / \'up\' | \'down\' | null', undefined, 'Delivery state and user feedback.'),
+        p('attachments / actions / data', 'ChatAttachment[] / ChatAction[] / T', undefined, 'Attachments, quick-reply chips, and custom payload.'),
+      ] },
+    ],
+    accessibility: [
+      'The message container uses `role="region"` and the scrollable log uses `role="log"` with `aria-live="polite"`.',
+      'Press `Enter` to send and `Shift+Enter` for newlines; all icon-only controls include explicit `aria-label` attributes and tooltips.',
+      'Respects `prefers-reduced-motion: reduce` for typing indicator animations.',
+    ],
+  },
 ];

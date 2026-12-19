@@ -75,9 +75,11 @@ for (const file of contentFiles) {
   if (!src.includes(`imports: ['${name}'`) && !src.includes(`title: '${name}'`)) continue;
   docFound = true;
 
-  // Extract the doc object block starting at title: '<name>'
-  const startIdx = src.indexOf(`title: '${name}'`);
-  const slugSlice = src.slice(Math.max(0, startIdx - 120), startIdx);
+  // Extract the doc object block starting at title: '<name>' or imports: ['<name>'
+  let startIdx = src.indexOf(`title: '${name}'`);
+  if (startIdx === -1) startIdx = src.indexOf(`title: '${name} (`);
+  if (startIdx === -1) startIdx = src.indexOf(`imports: ['${name}'`);
+  const slugSlice = src.slice(Math.max(0, startIdx - 180), startIdx);
   const slugMatch = slugSlice.match(/slug:\s*'([^']+)'/);
   const slug = slugMatch ? slugMatch[1] : name.toLowerCase();
   const nextSlugIdx = src.indexOf('  {\n    slug:', startIdx + 1);

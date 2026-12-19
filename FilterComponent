@@ -1,0 +1,22 @@
+We need to add another generic UI Component that is filter component, 
+
+Filters are the components which lets user filter data 
+It will be in two mode - Client / Server side 
+Client mode will filter the data present in it 
+Server mode will not be having any data initially 
+
+V1 requirement - Beta 
+Client side filtering only available 
+We will use side bar of our component to render filter attributes 
+We will use Chips / Pillas of our library to show filter selected
+We will have a button with badge (with total no of filters applied) , Button can label anything default is Filters which on click opens the side bar with different filters
+
+There will be a close button in sidebar which will close the sidebar  - at bottom left  - configurable 
+There will be a clear all button in sidebar which will clear all the filters at top right - configurable
+There will be apply button in side bar bottom right which applies the filters
+The v1 will have | "SINGLE_SELECT"| "MULTI_SELECT"
+User would be passing the data in client side
+Single select and multiselect if applied together it will be AND operations
+It returns the filtered data , total filters applied and all other necessary data if needed
+caller will pass proper attributes like field where filters need to apply, different values and labels to show for each filter, etc
+Also use radio button for single select, checkbox for multi-select - from our ui library only

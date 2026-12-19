@@ -474,11 +474,12 @@ export const displayPages: DocPage[] = [
   },
   {
     slug: 'data-grid',
-    title: 'DataGrid',
+    title: 'DataGrid (BETA)',
     group: 'Data Display',
     description: 'Material Design 3 data grid with typed columns, sorting, selection, quick filtering, CSV export, expandable row details, pagination, row virtualization, column operations, API dataSource and n-level row grouping.',
     imports: ['DataGrid'],
     notes: [
+      '**BETA:** APIs and behavior are actively evolving and may change in upcoming minor releases.',
       'Works with either client-side `rows` or a grid-managed `dataSource` (`fetchRows` + lazy `fetchGroupChildren`).',
       'Pass `groupBy` as a string/selector or an array of strings/selectors for nested n-level grouping.',
       'When `virtualized` is enabled, the built-in pagination footer is swapped out for smooth fixed-height windowed scrolling (use `onEndReached` for infinite scroll).',

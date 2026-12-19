@@ -1,0 +1,70 @@
+.tk-filter {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+}
+
+.tk-filter__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.tk-filter__chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.tk-filter__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+}
+
+.tk-filter__title {
+  font: var(--tk-type-title-medium);
+  color: var(--tk-color-on-surface);
+}
+
+.tk-filter__sidebar .tk-sidebar__heading {
+  padding: 12px 4px;
+  text-transform: none;
+  letter-spacing: normal;
+  color: var(--tk-color-on-surface);
+  border-bottom: 1px solid var(--tk-color-outline-variant);
+}
+
+.tk-filter__sidebar .tk-sidebar__heading:last-child {
+  border-bottom: 0;
+}
+
+.tk-filter__group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.tk-filter__group-label {
+  font: var(--tk-type-label-large);
+  color: var(--tk-color-primary);
+}
+
+.tk-filter__options {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.tk-filter__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+}

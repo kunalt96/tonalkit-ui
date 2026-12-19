@@ -41,6 +41,17 @@ export { Calendar } from './components/Calendar/Calendar';
 export type { CalendarProps, SingleCalendarProps, RangeCalendarProps, DateRange } from './components/Calendar/Calendar';
 export { Card, CardHeader, CardMedia, CardContent, CardActions } from './components/Card/Card';
 export type { CardProps, CardHeaderProps, CardMediaProps } from './components/Card/Card';
+export { ChatBot } from './components/ChatBot/ChatBot';
+export type {
+  ChatBotProps,
+  ChatMessage,
+  ChatRole,
+  ChatMessageStatus,
+  ChatAttachment,
+  ChatAction,
+  ChatFeedback,
+  ChatSendContext,
+} from './components/ChatBot/ChatBot';
 export { Checkbox } from './components/Checkbox/Checkbox';
 export type { CheckboxProps } from './components/Checkbox/Checkbox';
 export { Chip } from './components/Chip/Chip';
@@ -78,6 +89,21 @@ export { Divider } from './components/Divider/Divider';
 export type { DividerProps } from './components/Divider/Divider';
 export { FileUpload, formatBytes } from './components/FileUpload/FileUpload';
 export type { FileUploadProps, FileRejection } from './components/FileUpload/FileUpload';
+export { Filter } from './components/Filter/Filter';
+export type { FilterProps } from './components/Filter/Filter';
+export { useFilterEngine } from './components/Filter/useFilterEngine';
+export type {
+  FilterType,
+  FilterMode,
+  FilterOption,
+  FilterDefinition,
+  FilterValue,
+  FilterState,
+  ActiveFilterChip,
+  FilterApplyResult,
+  UseFilterEngineOptions,
+  UseFilterEngineReturn,
+} from './components/Filter/useFilterEngine';
 export { Input } from './components/Input/Input';
 export type { InputProps } from './components/Input/Input';
 export type { FieldChromeProps } from './components/Input/FieldShell';
